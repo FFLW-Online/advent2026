@@ -3,18 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winter &amp; Energie – Adventskalender</title>
+  <title>Schnee, Sonne &amp; Wimmel-Geschichten – Adventskalender</title>
   <style>
     :root {
       --bg-top: #dcebf7;
       --bg-bottom: #f7fafc;
-      --card: #ffffff;
-      --ink: #1e293b;
-      --muted: #526071;
+      --panel: #ffffff;
+      --ink: #162536;
+      --muted: #526377;
       --accent: #1d6f5f;
       --accent-soft: #e6f4f1;
-      --sun: #f59e0b;
+      --glow: rgba(255, 240, 150, 0.92);
       --border: #cbd5e1;
+      --smoke-opacity: 0.55;
+    }
+
+    body.theme-abend-lichter {
+      --bg-top: #1b2a4a;
+      --bg-bottom: #334e68;
+      --panel: #f8fafc;
+      --ink: #102a43;
+      --muted: #486581;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --glow: rgba(255, 224, 102, 0.98);
+      --border: #9fb3c8;
+      --smoke-opacity: 0.72;
+    }
+
+    body.theme-sonnen-frost {
+      --bg-top: #e0f2fe;
+      --bg-bottom: #fffbeb;
+      --panel: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --glow: rgba(254, 240, 138, 0.95);
+      --border: #bae6fd;
+      --smoke-opacity: 0.45;
     }
 
     * {
@@ -25,130 +52,211 @@
       margin: 0;
       font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
       color: var(--ink);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 55%, #ffffff 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 65%, #ffffff 100%);
       min-height: 100vh;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
+      padding: 1.5rem 1rem 3.5rem;
     }
 
     header {
-      text-align: center;
-      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
     header h1 {
-      margin: 0.25rem 0 0.5rem;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      color: #16324f;
+      margin: 0;
+      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+      color: var(--ink);
+    }
+
+    body.theme-abend-lichter header h1,
+    body.theme-abend-lichter header p {
+      color: #f0f4f8;
     }
 
     header p {
-      margin: 0 auto;
-      max-width: 620px;
+      margin: 0.25rem 0 0;
       color: var(--muted);
-      line-height: 1.5;
+      font-size: 0.95rem;
     }
 
-    .scene-wrap {
-      background: rgba(255, 255, 255, 0.75);
-      border: 2px solid #cfe0ee;
-      border-radius: 24px;
-      padding: 1rem 1rem 0.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 10px 28px rgba(22, 50, 79, 0.08);
-    }
-
-    .scene-svg {
-      width: 100%;
-      max-height: 260px;
-      display: block;
-    }
-
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 1rem;
-    }
-
-    .door {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem 0.75rem;
-      text-align: center;
+    .toolbar {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 145px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.6rem 0.85rem;
+      backdrop-filter: blur(6px);
     }
 
-    .door.open {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 100%);
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
 
-    .door.open:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(29, 111, 95, 0.15);
-    }
-
-    .door.locked {
-      opacity: 0.78;
-      background: #f1f5f9;
-    }
-
-    .day-num {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #16324f;
-    }
-
-    .door.open .day-num {
-      color: var(--accent);
-    }
-
-    .door-status {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.5rem;
-      line-height: 1.35;
-    }
-
-    .door-badge {
-      display: inline-block;
-      margin-top: 0.65rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .door.open .door-badge {
+    .btn.active {
       background: var(--accent);
       color: #fff;
+      border-color: var(--accent);
     }
 
-    .door.locked .door-badge {
+    .zoom-readout {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 0.35rem;
+    }
+
+    /* Wimmelbild-Bühne */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
+      max-height: 74vh;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 2px solid var(--border);
       background: #e2e8f0;
-      color: #475569;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      touch-action: none;
+      user-select: none;
     }
 
-    /* Modal / Türchen-Inhalt */
+    .canvas-transform {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0 0;
+      transition: transform 0.08s ease-out;
+    }
+
+    .wimmel-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Feiner Rauch / Leben im Bild */
+    .smoke-puff {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
+      opacity: 0;
+      pointer-events: none;
+      animation: riseSmoke 4.5s infinite ease-out;
+    }
+
+    .smoke-1 { left: 54.5%; top: 53%; animation-delay: 0s; }
+    .smoke-2 { left: 55.2%; top: 51%; animation-delay: 1.5s; }
+    .smoke-3 { left: 54.8%; top: 49%; animation-delay: 3s; }
+
+    @keyframes riseSmoke {
+      0% {
+        transform: translate(0, 0) scale(0.6);
+        opacity: 0;
+      }
+      25% {
+        opacity: var(--smoke-opacity);
+      }
+      100% {
+        transform: translate(12px, -36px) scale(1.7);
+        opacity: 0;
+      }
+    }
+
+    /* Türchen-Hotspots */
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 12px;
+      border: 2px dashed rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    .hotspot.locked {
+      border-style: dotted;
+      background: rgba(15, 23, 42, 0.14);
+      opacity: 0.75;
+    }
+
+    .hotspot.unlocked:hover,
+    .hotspot.unlocked:focus-visible {
+      transform: translate(-50%, -50%) scale(1.1) rotate(-1.5deg);
+      background: rgba(255, 248, 200, 0.35);
+      box-shadow: 0 0 18px var(--glow);
+      border-color: #fff;
+      outline: none;
+    }
+
+    /* Helles Licht beim Aufgehen */
+    .hotspot.opening {
+      transform: translate(-50%, -50%) scale(1.22);
+      background: radial-gradient(circle, #ffffff 0%, var(--glow) 60%, rgba(255, 215, 0, 0.4) 100%);
+      box-shadow: 0 0 34px 12px var(--glow);
+      border-color: #fff;
+      z-index: 15;
+    }
+
+    /* Lupe am Desktop */
+    .loupe-lens {
+      position: fixed;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 16px rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      display: none;
+      z-index: 40;
+      background-repeat: no-repeat;
+    }
+
+    /* Modals (Code-Eingabe & Türchen-Inhalt) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.show {
@@ -156,14 +264,14 @@
     }
 
     .modal {
-      background: #fff;
+      background: var(--panel);
+      color: var(--ink);
       border-radius: 20px;
-      max-width: 480px;
+      max-width: 520px;
       width: 100%;
       padding: 1.5rem;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-      text-align: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.3);
     }
 
     .close-btn {
@@ -171,21 +279,38 @@
       top: 0.75rem;
       right: 0.9rem;
       border: none;
-      background: #f1f5f9;
-      color: #334155;
+      background: #e2e8f0;
+      color: #1e293b;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
     }
 
-    .modal img.door-img {
+    .modal img.door-thumb {
       width: 100%;
       max-height: 210px;
       object-fit: cover;
       border-radius: 12px;
       margin: 0.75rem 0 1rem;
+    }
+
+    .modal-text {
+      line-height: 1.55;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .audio-wrap {
+      margin: 0.9rem 0;
+      padding: 0.75rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+
+    .audio-wrap audio {
+      width: 100%;
+      margin-top: 0.4rem;
     }
 
     .modal-links {
@@ -197,179 +322,204 @@
 
     .modal-links a {
       text-decoration: none;
-      background: #16324f;
+      background: var(--accent);
       color: #fff;
       padding: 0.7rem 1rem;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
+      text-align: center;
     }
 
     .modal-links a.secondary {
-      background: var(--accent);
+      background: #1e293b;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      margin: 0.6rem 0;
+    }
+
+    .error-msg {
+      color: #b91c1c;
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 1.2em;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Schnee, Sonne &amp; Energiesparen</h1>
-      <p>
-        Jeden Tag ab <strong>0:00 Uhr</strong> öffnet sich ein neues Türchen – mit kleinen Ideen für den Alltag,
-        Geschichten, Bildern und Audio-Impulsen.
-      </p>
+      <div>
+        <h1>Schnee, Sonne &amp; Wimmel-Geschichten</h1>
+        <p>Entdecke die 24 Türchen im Bild – jedes öffnet ab 0:00 Uhr seines Tages mit dem Schlüssel-Code.</p>
+      </div>
+      <a href="Admin04.html" class="btn">Master-Seite (Admin)</a>
     </header>
 
-    <!-- Gezeichnete Illustration: Verschneites Haus mit Solar-PV -->
-    <div class="scene-wrap">
-      <svg class="scene-svg" viewBox="0 0 800 230" role="img" aria-label="Gezeichnetes verschneites Haus mit Solar-PV-Anlage auf dem Dach">
-        <!-- Hintergrund-Schneehügel -->
-        <path d="M0 190 Q210 155 430 185 T800 175 L800 230 L0 230 Z" fill="#e8f2fa" />
-        <path d="M0 205 Q280 182 540 202 T800 195 L800 230 L0 230 Z" fill="#ffffff" />
-
-        <!-- Kleine Wintersonne -->
-        <circle cx="670" cy="52" r="24" fill="#fde68a" stroke="#f59e0b" stroke-width="3" />
-        <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">
-          <line x1="670" y1="14" x2="670" y2="22" />
-          <line x1="670" y1="82" x2="670" y2="90" />
-          <line x1="632" y1="52" x2="640" y2="52" />
-          <line x1="700" y1="52" x2="708" y2="52" />
-        </g>
-
-        <!-- Tannenbäume im Schnee -->
-        <g fill="#2d6a4f" stroke="#1b4332" stroke-width="2.5" stroke-linejoin="round">
-          <polygon points="120,115 88,160 152,160" />
-          <polygon points="120,138 82,188 158,188" />
-          <polygon points="620,125 592,165 648,165" />
-          <polygon points="620,145 586,190 654,190" />
-        </g>
-
-        <!-- Gezeichnetes Haus -->
-        <g stroke="#1e293b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-          <!-- Schornstein -->
-          <rect x="465" y="54" width="24" height="42" fill="#cbd5e1" />
-          <!-- Hauswand -->
-          <rect x="300" y="106" width="200" height="86" rx="4" fill="#fffbeb" />
-          <!-- Dach -->
-          <polygon points="282,110 400,44 518,110" fill="#334155" />
-          <!-- Schneehaube auf dem Dach -->
-          <path d="M286 108 Q325 76 365 92 Q400 52 438 88 Q478 72 514 108 L502 113 Q472 88 438 102 Q400 72 365 104 Q328 90 296 113 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
-
-          <!-- Solar-PV-Module auf der rechten Dachseite -->
-          <g transform="translate(412, 74) rotate(28)">
-            <rect x="0" y="0" width="68" height="34" rx="3" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.5" />
-            <line x1="22.6" y1="0" x2="22.6" y2="34" stroke="#93c5fd" stroke-width="1.5" />
-            <line x1="45.3" y1="0" x2="45.3" y2="34" stroke="#93c5fd" stroke-width="1.5" />
-            <line x1="0" y1="17" x2="68" y2="17" stroke="#93c5fd" stroke-width="1.5" />
-          </g>
-
-          <!-- Tür & warmes Fenster -->
-          <rect x="330" y="136" width="34" height="56" rx="3" fill="#b45309" />
-          <rect x="392" y="132" width="46" height="36" rx="4" fill="#fde047" />
-          <line x1="415" y1="132" x2="415" y2="168" stroke="#1e293b" stroke-width="2.5" />
-          <line x1="392" y1="150" x2="438" y2="150" stroke="#1e293b" stroke-width="2.5" />
-        </g>
-
-        <!-- Schneeflocken -->
-        <g fill="#ffffff" opacity="0.9">
-          <circle cx="95" cy="48" r="3.5" />
-          <circle cx="215" cy="36" r="2.5" />
-          <circle cx="255" cy="78" r="3" />
-          <circle cx="545" cy="42" r="3" />
-          <circle cx="735" cy="96" r="3.5" />
-        </g>
-      </svg>
+    <div class="toolbar" role="region" aria-label="Ansicht und Werkzeuge">
+      <button type="button" id="toggle-loupe" class="btn">Lupe: Aus</button>
+      <button type="button" id="toggle-pan" class="btn">Verschieben: Auto</button>
+      <button type="button" id="zoom-in" class="btn">Zoom +</button>
+      <button type="button" id="zoom-out" class="btn">Zoom -</button>
+      <button type="button" id="zoom-reset" class="btn">Ansicht reset</button>
+      <span id="zoom-readout" class="zoom-readout">100%</span>
     </div>
 
-    <!-- Türchen-Raster -->
-    <div id="calendar-grid" class="calendar-grid"></div>
+    <div id="stage-box" class="stage-box">
+      <div id="canvas-transform" class="canvas-transform">
+        <img
+          id="wimmel-img"
+          class="wimmel-img"
+          src="Adventskalender-Wimmelbild.jpeg"
+          alt="Verschneites Wimmelbild mit Burg, Solar-PV-Dächern und 24 nummerierten Türchen"
+        />
+        <span class="smoke-puff smoke-1"></span>
+        <span class="smoke-puff smoke-2"></span>
+        <span class="smoke-puff smoke-3"></span>
+        <div id="hotspots-layer"></div>
+      </div>
+    </div>
+
+    <div id="loupe-lens" class="loupe-lens" aria-hidden="true"></div>
   </div>
 
-  <!-- Ansicht beim Öffnen eines Türchens -->
-  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- Code-Abfrage Modal -->
+  <div id="code-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <button id="close-modal" class="close-btn" aria-label="Schließen">&times;</button>
-      <h2 id="modal-title">Türchen</h2>
-      <p id="modal-text"></p>
-      <a id="modal-img-link" href="#" target="_blank" rel="noopener">
-        <img id="modal-img" class="door-img" src="" alt="" />
+      <button type="button" id="close-code" class="close-btn" aria-label="Schließen">&times;</button>
+      <h2>Schlüssel-Code eingeben</h2>
+      <p id="code-prompt">Dieses Türchen ist freigeschaltet. Bitte gib den Schlüssel-Code ein, um es zu öffnen:</p>
+      <input type="text" id="code-input" class="code-input" placeholder="Code eingeben..." autocomplete="off" />
+      <div id="code-error" class="error-msg"></div>
+      <button type="button" id="submit-code" class="btn active" style="width: 100%; justify-content: center;">
+        Türchen aufschließen
+      </button>
+    </div>
+  </div>
+
+  <!-- Türchen-Inhalt Modal -->
+  <div id="door-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button type="button" id="close-door" class="close-btn" aria-label="Schließen">&times;</button>
+      <h2 id="door-title">Türchen</h2>
+      <p id="door-text" class="modal-text"></p>
+
+      <a id="door-img-link" href="#" target="_blank" rel="noopener">
+        <img id="door-img" class="door-thumb" src="" alt="" />
       </a>
-      <div id="modal-links" class="modal-links"></div>
+
+      <div id="door-audio-box" class="audio-wrap" style="display: none;">
+        <strong id="door-audio-label">Musik / MP3</strong>
+        <audio id="door-audio-player" controls preload="none"></audio>
+      </div>
+
+      <div id="door-links" class="modal-links"></div>
     </div>
   </div>
 
   <script>
-    // Beispiel-Daten für Dezember 2026 (jedes Türchen öffnet ab 00:00:00 Uhr des jeweiligen Tages)
-    const doors = [
-      {
-        day: 1,
-        date: "2026-12-01",
-        title: "Türchen 1: Der leise Stromfresser",
-        text: "Heute schauen wir, welche Geräte im Standby still mitlaufen.",
-        img: "bild-01.jpg",
-        imgHref: "geschichte-01.html",
-        links: [
-          { label: "Geschichte lesen", href: "geschichte-01.html", secondary: false },
-          { label: "MP3-Impuls anhören", href: "audio-01.mp3", secondary: true }
-        ]
-      },
-      {
-        day: 2,
-        date: "2026-12-02",
-        title: "Türchen 2: Mittags-Sonne für die PV",
-        text: "Wenn die Sonne scheint, freut sich die Waschmaschine besonders.",
-        img: "bild-02.jpg",
-        imgHref: "geschichte-02.html",
-        links: [
-          { label: "Zur Geschichte", href: "geschichte-02.html", secondary: false },
-          { label: "Audio-Datei (MP3)", href: "audio-02.mp3", secondary: true }
-        ]
-      },
-      {
-        day: 8,
-        date: "2026-12-08",
-        title: "Türchen 8: Warmes Zuhause, kühler Flur",
-        text: "Ein Grad weniger im Wohnzimmer spart – und ein Pullover im Schnee sieht sowieso gemütlich aus.",
-        img: "bild-08.jpg",
-        imgHref: "geschichte-08.html",
-        links: [
-          { label: "Wintergeschichte öffnen", href: "geschichte-08.html", secondary: false },
-          { label: "MP3 anhören", href: "audio-08.mp3", secondary: true },
-          { label: "Energietipp-Link", href: "https://example.com", secondary: false }
-        ]
-      },
-      {
-        day: 24,
-        date: "2026-12-24",
-        title: "Türchen 24: Lichterfest mit Köpfchen",
-        text: "Zum Abschluss eine kleine Weihnachtsgeschichte rund um Licht, Wärme und Sonne.",
-        img: "bild-24.jpg",
-        imgHref: "geschichte-24.html",
-        links: [
-          { label: "Weihnachtsgeschichte lesen", href: "geschichte-24.html", secondary: false },
-          { label: "MP3-Abschlussfolge", href: "audio-24.mp3", secondary: true }
-        ]
-      }
-    ];
+    const STORAGE_KEY_DOORS = "wimmel_adventskalender_doors_v1";
+    const STORAGE_KEY_SETTINGS = "wimmel_adventskalender_settings_v1";
+    const FALLBACK_IMG = "wimmelbild.jpg";
 
-    // Falls du alle 24 Tage anzeigen willst, füllen wir fehlende Tage automatisch auf
-    for (let d = 1; d <= 24; d++) {
-      if (!doors.some((item) => item.day === d)) {
-        const dayStr = String(d).padStart(2, "0");
-        doors.push({
+    const DEFAULT_POSITIONS = {
+      1:  { x: 11.5, y: 81.5, size: 6.5 },
+      2:  { x: 28.0, y: 86.5, size: 6.0 },
+      3:  { x: 38.5, y: 61.5, size: 6.0 },
+      4:  { x: 43.0, y: 83.0, size: 6.5 },
+      5:  { x: 47.5, y: 69.5, size: 5.5 },
+      6:  { x: 35.5, y: 34.5, size: 5.5 },
+      7:  { x: 54.0, y: 53.5, size: 5.5 },
+      8:  { x: 39.5, y: 40.5, size: 6.5 },
+      9:  { x: 61.5, y: 48.0, size: 5.5 },
+      10: { x: 65.5, y: 65.0, size: 5.5 },
+      11: { x: 73.5, y: 54.5, size: 6.0 },
+      12: { x: 52.0, y: 65.5, size: 5.5 },
+      13: { x: 23.0, y: 54.0, size: 5.5 },
+      14: { x: 16.5, y: 48.5, size: 6.0 },
+      15: { x: 58.0, y: 74.0, size: 5.5 },
+      16: { x: 51.5, y: 88.0, size: 6.5 },
+      17: { x: 68.0, y: 79.5, size: 6.5 },
+      18: { x: 84.0, y: 49.5, size: 6.0 },
+      19: { x: 85.0, y: 62.5, size: 6.5 },
+      20: { x: 89.5, y: 79.5, size: 6.5 },
+      21: { x: 75.5, y: 31.0, size: 5.5 },
+      22: { x: 14.5, y: 34.5, size: 6.0 },
+      23: { x: 56.5, y: 33.5, size: 5.5 },
+      24: { x: 51.5, y: 27.5, size: 7.0 }
+    };
+
+    function buildDefaultDoors() {
+      const list = [];
+      for (let d = 1; d <= 24; d++) {
+        const dd = String(d).padStart(2, "0");
+        const pos = DEFAULT_POSITIONS[d] || { x: 50, y: 50, size: 6 };
+        list.push({
           day: d,
-          date: `2026-12-${dayStr}`,
+          date: `2026-12-${dd}`,
+          mode: d % 3 === 0 ? "both" : d % 2 === 0 ? "music" : "text",
           title: `Türchen ${d}`,
-          text: `Energiespar-Idee für Tag ${d}.`,
-          img: `bild-${dayStr}.jpg`,
-          imgHref: `geschichte-${dayStr}.html`,
-          links: [
-            { label: "Geschichte lesen", href: `geschichte-${dayStr}.html`, secondary: false },
-            { label: "MP3 anhören", href: `audio-${dayStr}.mp3`, secondary: true }
-          ]
+          text: `Kleine Geschichte und Energiespar-Gedanke rund um Türchen ${d}.`,
+          mp3Href: `audio-${dd}.mp3`,
+          mp3Label: "Musik / MP3 abspielen",
+          img: `bild-${dd}.jpg`,
+          imgHref: `geschichte-${dd}.html`,
+          extraLabel: d % 3 === 0 ? "Zur Geschichte" : "",
+          extraHref: d % 3 === 0 ? `geschichte-${dd}.html` : "",
+          x: pos.x,
+          y: pos.y,
+          size: pos.size
         });
       }
+      return list;
     }
-    doors.sort((a, b) => a.day - b.day);
+
+    async function loadKalenderState() {
+      let state = {
+        theme: "wimmel-winter",
+        code: "ER@RM",
+        doors: buildDefaultDoors()
+      };
+
+      try {
+        const res = await fetch("./kalender-daten.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.theme) state.theme = json.theme;
+          if (json.code) state.code = json.code;
+          if (Array.isArray(json.doors)) {
+            state.doors = state.doors.map((def) => {
+              const found = json.doors.find((x) => x.day === def.day);
+              return found ? { ...def, ...found } : def;
+            });
+          }
+        }
+      } catch {}
+
+      try {
+        const rawSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (rawSettings) {
+          const parsed = JSON.parse(rawSettings);
+          if (parsed.theme) state.theme = parsed.theme;
+          if (parsed.code) state.code = parsed.code;
+        }
+        const rawDoors = localStorage.getItem(STORAGE_KEY_DOORS);
+        if (rawDoors) {
+          const parsedDoors = JSON.parse(rawDoors);
+          state.doors = state.doors.map((def) => {
+            const found = parsedDoors.find((x) => x.day === def.day);
+            return found ? { ...def, ...found } : def;
+          });
+        }
+      } catch {}
+
+      return state;
+    }
 
     function isUnlocked(dateStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
@@ -377,64 +527,290 @@
       return new Date() >= unlockAt;
     }
 
-    const grid = document.getElementById("calendar-grid");
-    const backdrop = document.getElementById("modal-backdrop");
-    const closeBtn = document.getElementById("close-modal");
+    let state = null;
+    let unlockedInSession = false;
+    let pendingDoor = null;
 
-    doors.forEach((door) => {
-      const unlocked = isUnlocked(door.date);
-      const card = document.createElement("div");
-      card.className = `door ${unlocked ? "open" : "locked"}`;
-
-      const formattedDate = new Date(door.date + "T00:00:00").toLocaleDateString("de-DE", {
-        day: "2-digit",
-        month: "2-digit"
-      });
-
-      card.innerHTML = `
-        <div class="day-num">${door.day}</div>
-        <div class="door-status">
-          ${unlocked ? "Bereit zum Öffnen" : `Öffnet am ${formattedDate}<br>ab 0:00 Uhr`}
-        </div>
-        <span class="door-badge">${unlocked ? "Offen" : "Geschlossen"}</span>
-      `;
-
-      if (unlocked) {
-        card.addEventListener("click", () => openDoorModal(door));
+    const wimmelImg = document.getElementById("wimmel-img");
+    wimmelImg.addEventListener("error", () => {
+      if (!wimmelImg.src.endsWith(FALLBACK_IMG)) {
+        wimmelImg.src = FALLBACK_IMG;
+        updateLoupeImage();
       }
-
-      grid.appendChild(card);
     });
 
-    function openDoorModal(door) {
-      document.getElementById("modal-title").textContent = door.title;
-      document.getElementById("modal-text").textContent = door.text;
-
-      const img = document.getElementById("modal-img");
-      const imgLink = document.getElementById("modal-img-link");
-      img.src = door.img;
-      img.alt = door.title;
-      imgLink.href = door.imgHref;
-
-      const linksContainer = document.getElementById("modal-links");
-      linksContainer.innerHTML = "";
-      door.links.forEach((lnk) => {
-        const a = document.createElement("a");
-        a.href = lnk.href;
-        a.textContent = lnk.label;
-        a.target = "_blank";
-        a.rel = "noopener";
-        if (lnk.secondary) a.classList.add("secondary");
-        linksContainer.appendChild(a);
-      });
-
-      backdrop.classList.add("show");
+    function applyTheme(themeName) {
+      document.body.classList.remove("theme-wimmel-winter", "theme-abend-lichter", "theme-sonnen-frost");
+      document.body.classList.add(`theme-${themeName || "wimmel-winter"}`);
     }
 
-    closeBtn.addEventListener("click", () => backdrop.classList.remove("show"));
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) backdrop.classList.remove("show");
+    function renderHotspots() {
+      const layer = document.getElementById("hotspots-layer");
+      layer.innerHTML = "";
+
+      state.doors.forEach((door) => {
+        const openNow = isUnlocked(door.date);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `hotspot ${openNow ? "unlocked" : "locked"}`;
+        btn.style.left = `${door.x}%`;
+        btn.style.top = `${door.y}%`;
+        btn.style.width = `${door.size}%`;
+        btn.style.height = `${door.size * 1.15}%`;
+        btn.textContent = door.day;
+
+        const dateLabel = new Date(`${door.date}T00:00:00`).toLocaleDateString("de-DE", {
+          day: "2-digit",
+          month: "2-digit"
+        });
+        btn.title = openNow
+          ? `Türchen ${door.day} öffnen`
+          : `Türchen ${door.day} öffnet am ${dateLabel} ab 0:00 Uhr`;
+
+        btn.addEventListener("click", (e) => {
+          if (didDragMove) return;
+          e.stopPropagation();
+          if (!openNow) {
+            alert(`Türchen ${door.day} ist noch geschlossen und öffnet am ${dateLabel} ab 0:00 Uhr.`);
+            return;
+          }
+          triggerDoorOpen(door, btn);
+        });
+
+        layer.appendChild(btn);
+      });
+    }
+
+    function triggerDoorOpen(door, btnEl) {
+      btnEl.classList.add("opening");
+      setTimeout(() => {
+        btnEl.classList.remove("opening");
+        if (unlockedInSession || !state.code) {
+          showDoorModal(door);
+        } else {
+          pendingDoor = door;
+          document.getElementById("code-input").value = "";
+          document.getElementById("code-error").textContent = "";
+          document.getElementById("code-backdrop").classList.add("show");
+          document.getElementById("code-input").focus();
+        }
+      }, 420);
+    }
+
+    function showDoorModal(door) {
+      document.getElementById("door-title").textContent = door.title;
+
+      const showText = door.mode === "text" || door.mode === "both";
+      const showMusic = door.mode === "music" || door.mode === "both";
+
+      const textEl = document.getElementById("door-text");
+      if (showText && door.text) {
+        textEl.textContent = door.text;
+        textEl.style.display = "block";
+      } else {
+        textEl.textContent = "";
+        textEl.style.display = "none";
+      }
+
+      const img = document.getElementById("door-img");
+      const imgLink = document.getElementById("door-img-link");
+      if (door.img) {
+        img.src = door.img;
+        img.alt = door.title;
+        img.style.display = "block";
+        imgLink.href = door.imgHref || door.mp3Href || "#";
+        imgLink.style.display = "block";
+      } else {
+        img.style.display = "none";
+        imgLink.style.display = "none";
+      }
+
+      const audioBox = document.getElementById("door-audio-box");
+      const audioPlayer = document.getElementById("door-audio-player");
+      const audioLabel = document.getElementById("door-audio-label");
+      if (showMusic && door.mp3Href) {
+        audioLabel.textContent = door.mp3Label || "Musik / MP3";
+        audioPlayer.src = door.mp3Href;
+        audioBox.style.display = "block";
+      } else {
+        audioPlayer.pause();
+        audioPlayer.removeAttribute("src");
+        audioBox.style.display = "none";
+      }
+
+      const linksContainer = document.getElementById("door-links");
+      linksContainer.innerHTML = "";
+
+      if (showMusic && door.mp3Href) {
+        const aMp3 = document.createElement("a");
+        aMp3.href = door.mp3Href;
+        aMp3.textContent = door.mp3Label || "MP3 / Musik öffnen";
+        aMp3.target = "_blank";
+        aMp3.rel = "noopener";
+        linksContainer.appendChild(aMp3);
+      }
+
+      if (door.extraLabel && door.extraHref) {
+        const aExtra = document.createElement("a");
+        aExtra.href = door.extraHref;
+        aExtra.textContent = door.extraLabel;
+        aExtra.target = "_blank";
+        aExtra.rel = "noopener";
+        aExtra.classList.add("secondary");
+        linksContainer.appendChild(aExtra);
+      }
+
+      document.getElementById("door-backdrop").classList.add("show");
+    }
+
+    document.getElementById("submit-code").addEventListener("click", () => {
+      const entered = document.getElementById("code-input").value.trim();
+      if (entered === state.code) {
+        unlockedInSession = true;
+        document.getElementById("code-backdrop").classList.remove("show");
+        if (pendingDoor) {
+          const d = pendingDoor;
+          pendingDoor = null;
+          showDoorModal(d);
+        }
+      } else {
+        document.getElementById("code-error").textContent = "Der Schlüssel-Code stimmt nicht ganz.";
+      }
     });
+
+    document.getElementById("code-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("submit-code").click();
+      }
+    });
+
+    document.getElementById("close-code").addEventListener("click", () => {
+      document.getElementById("code-backdrop").classList.remove("show");
+    });
+
+    document.getElementById("close-door").addEventListener("click", () => {
+      document.getElementById("door-audio-player").pause();
+      document.getElementById("door-backdrop").classList.remove("show");
+    });
+
+    const stageBox = document.getElementById("stage-box");
+    const canvasEl = document.getElementById("canvas-transform");
+    const zoomReadout = document.getElementById("zoom-readout");
+    const loupeLens = document.getElementById("loupe-lens");
+
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let loupeOn = false;
+    let forcePan = false;
+    let isDragging = false;
+    let didDragMove = false;
+    let startX = 0;
+    let startY = 0;
+
+    function applyTransform() {
+      canvasEl.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomReadout.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    document.getElementById("zoom-in").addEventListener("click", () => {
+      scale = Math.min(3.5, Number((scale + 0.35).toFixed(2)));
+      applyTransform();
+    });
+
+    document.getElementById("zoom-out").addEventListener("click", () => {
+      scale = Math.max(1, Number((scale - 0.35).toFixed(2)));
+      if (scale === 1) {
+        panX = 0;
+        panY = 0;
+      }
+      applyTransform();
+    });
+
+    document.getElementById("zoom-reset").addEventListener("click", () => {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    });
+
+    const loupeBtn = document.getElementById("toggle-loupe");
+    loupeBtn.addEventListener("click", () => {
+      loupeOn = !loupeOn;
+      loupeBtn.classList.toggle("active", loupeOn);
+      loupeBtn.textContent = loupeOn ? "Lupe: An" : "Lupe: Aus";
+      if (!loupeOn) loupeLens.style.display = "none";
+      updateLoupeImage();
+    });
+
+    const panBtn = document.getElementById("toggle-pan");
+    panBtn.addEventListener("click", () => {
+      forcePan = !forcePan;
+      panBtn.classList.toggle("active", forcePan);
+      panBtn.textContent = forcePan ? "Verschieben: An" : "Verschieben: Auto";
+    });
+
+    function updateLoupeImage() {
+      loupeLens.style.backgroundImage = `url("${wimmelImg.currentSrc || wimmelImg.src}")`;
+    }
+
+    function positionLoupe(clientX, clientY) {
+      if (!loupeOn) return;
+      const rect = stageBox.getBoundingClientRect();
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+      if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) {
+        loupeLens.style.display = "none";
+        return;
+      }
+      const mag = 2.2;
+      const lensSize = 170;
+      loupeLens.style.display = "block";
+      loupeLens.style.left = `${clientX - lensSize / 2}px`;
+      loupeLens.style.top = `${clientY - lensSize / 2}px`;
+      loupeLens.style.backgroundSize = `${rect.width * mag}px ${rect.height * mag}px`;
+      const bgX = -(relX * mag - lensSize / 2);
+      const bgY = -(relY * mag - lensSize / 2);
+      loupeLens.style.backgroundPosition = `${bgX}px ${bgY}px`;
+    }
+
+    stageBox.addEventListener("pointerdown", (e) => {
+      didDragMove = false;
+      if (scale > 1 || forcePan) {
+        isDragging = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+      }
+      if (loupeOn) positionLoupe(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (loupeOn) positionLoupe(e.clientX, e.clientY);
+      if (!isDragging) return;
+      const nextX = e.clientX - startX;
+      const nextY = e.clientY - startY;
+      if (Math.abs(nextX - panX) > 4 || Math.abs(nextY - panY) > 4) {
+        didDragMove = true;
+      }
+      panX = nextX;
+      panY = nextY;
+      applyTransform();
+    });
+
+    window.addEventListener("pointerup", () => {
+      isDragging = false;
+      setTimeout(() => {
+        didDragMove = false;
+      }, 40);
+    });
+
+    (async () => {
+      state = await loadKalenderState();
+      applyTheme(state.theme);
+      renderHotspots();
+      updateLoupeImage();
+    })();
   </script>
 </body>
 </html>
