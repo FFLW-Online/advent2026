@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wimmelbild-Adventskalender – Master-Seite</title>
+  <style>
+    :root {
+      --bg: #eef4f9;
+      --panel: #ffffff;
+      --ink: #162536;
+      --muted: #55667a;
+      --accent: #1d6f5f;
+      --accent-hover: #155649;
+      --secondary: #16324f;
+      --warn: #b45309;
+      --border: #cbd5e1;
+      --ok: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.75rem;
+    }
+
+    .topbar p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.65rem 1.05rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-navy {
+      background: var(--secondary);
+      color: #fff;
+    }
+
+    .btn-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 325px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 6px 20px rgba(22, 37, 54, 0.05);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+    }
+
+    .door-picker {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.45rem;
+    }
+
+    .door-btn {
+      padding: 0.5rem 0;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .door-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .door-btn.has-custom {
+      box-shadow: inset 0 -3px 0 var(--secondary);
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+    }
+
+    .theme-option input {
+      margin-top: 0.2rem;
+    }
+
+    .theme-title {
+      font-weight: 700;
+      display: block;
+    }
+
+    .theme-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 650px) {
+      .form-row,
+      .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 0.9rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+
+    .status-msg {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ok);
+      min-height: 1.2em;
+    }
+
+    pre.export-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      max-height: 260px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>Wimmelbild-Adventskalender – Master-Seite</h1>
+        <p>Türchen-Inhalte, Test-Freischaltung, Schlüssel-Code, Positionen &amp; Design verwalten</p>
+      </div>
+      <div class="actions">
+        <a href="index.html" class="btn btn-primary">Vorschau in index.html öffnen</a>
+        <button type="button" id="download-json" class="btn btn-navy">kalender-daten.json laden</button>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <!-- Linke Spalte: Test-Modus, Design, Code & Türchen-Auswahl -->
+      <div>
+        <div class="card">
+          <h2>Test-Freischaltung</h2>
+          <p class="hint" style="margin-bottom: 0.75rem;">
+            Schaltet alle 24 Türchen sofort zum Testen frei (Datum auf gestern gesetzt). Danach kannst du die echten
+            Dezember-Daten wiederherstellen.
+          </p>
+          <div class="actions">
+            <button type="button" id="unlock-all-test" class="btn btn-warn">Alle 24 testweise freischalten</button>
+            <button type="button" id="restore-dates-test" class="btn btn-outline">Original-Daten (1.–24.12.) wiederherstellen</button>
+          </div>
+          <div id="test-status" class="status-msg"></div>
+        </div>
+
+        <div class="card">
+          <h2>1. Design-Stimmung wählen</h2>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="wimmel-winter" />
+            <div>
+              <span class="theme-title">Winterliches Wimmel-Dorf</span>
+              <span class="theme-desc">Klarer Wintertag mit sanftem Schimmer und warmen Türchen-Lichtern</span>
+            </div>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="abend-lichter" />
+            <div>
+              <span class="theme-title">Abenddämmerung &amp; Lichterglanz</span>
+              <span class="theme-desc">Etwas tiefere Winterstimmung, bei der das Licht hinter den Türen stärker leuchtet</span>
+            </div>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="sonnen-frost" />
+            <div>
+              <span class="theme-title">Klare Frost-Sonne (PV-Fokus)</span>
+              <span class="theme-desc">Heller, frischer Wintertag mit goldenem Sonnen-Akzent</span>
+            </div>
+          </label>
+
+          <div class="field" style="margin-top: 0.8rem;">
+            <label for="access-code">Schlüssel-Code beim Öffnen</label>
+            <input type="text" id="access-code" value="ER@RM" />
+            <div class="hint">Standard: <code>ER@RM</code></div>
+          </div>
+
+          <button type="button" id="save-settings" class="btn btn-primary">Design &amp; Code speichern</button>
+          <div id="settings-status" class="status-msg"></div>
+        </div>
+
+        <div class="card">
+          <h2>2. Türchen (1–24) wählen</h2>
+          <div id="door-picker" class="door-picker"></div>
+          <p class="hint">Unterstrichene Zahlen wurden bereits angepasst.</p>
+        </div>
+      </div>
+
+      <!-- Rechte Spalte: Editor für das ausgewählte Türchen -->
+      <div>
+        <div class="card">
+          <h2 id="editor-heading">Türchen 1 bearbeiten</h2>
+          <form id="door-form">
+            <div class="form-row-3">
+              <div class="field">
+                <label for="door-date">Freischaltung ab 0:00 Uhr</label>
+                <input type="date" id="door-date" required />
+              </div>
+              <div class="field">
+                <label for="door-mode">Was soll erscheinen?</label>
+                <select id="door-mode">
+                  <option value="both">Text/Geschichte + Musik/MP3</option>
+                  <option value="text">Nur Text / Geschichte / Erklärung</option>
+                  <option value="music">Nur Musik / MP3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="door-title">Titel im Türchen</label>
+                <input type="text" id="door-title" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="door-text">Text, Geschichte oder Erklärung</label>
+              <textarea id="door-text" placeholder="Kurze Geschichte, Erklärung oder Energiespar-Gedanke..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="door-mp3">MP3 / Musik-Link</label>
+                <input type="text" id="door-mp3" placeholder="z. B. audio-01.mp3 oder https://..." />
+                <div class="hint">Wird bei „Nur Musik“ oder „Text + Musik“ angezeigt.</div>
+              </div>
+              <div class="field">
+                <label for="door-mp3-label">Button-Text für Musik/MP3</label>
+                <input type="text" id="door-mp3-label" placeholder="z. B. Musik / MP3 abspielen" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="door-img">Bildchen im Türchen (Datei/URL)</label>
+                <input type="text" id="door-img" placeholder="z. B. bild-01.jpg" />
+              </div>
+              <div class="field">
+                <label for="door-img-href">Link beim Klick auf das Bildchen</label>
+                <input type="text" id="door-img-href" placeholder="z. B. geschichte-01.html oder https://..." />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="door-extra-label">Optionaler weiterer Link (Name)</label>
+                <input type="text" id="door-extra-label" placeholder="z. B. Zur Geschichte oder Spartipp" />
+              </div>
+              <div class="field">
+                <label for="door-extra-href">Optionaler weiterer Link (URL)</label>
+                <input type="text" id="door-extra-href" placeholder="z. B. geschichte-01.html oder https://..." />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="field">
+                <label for="door-x">Position X (% im Bild)</label>
+                <input type="number" step="0.1" min="0" max="100" id="door-x" />
+              </div>
+              <div class="field">
+                <label for="door-y">Position Y (% im Bild)</label>
+                <input type="number" step="0.1" min="0" max="100" id="door-y" />
+              </div>
+              <div class="field">
+                <label for="door-size">Klickfläche Größe (%)</label>
+                <input type="number" step="0.2" min="2" max="20" id="door-size" />
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Türchen speichern</button>
+              <button type="button" id="reset-door" class="btn btn-outline">Türchen zurücksetzen</button>
+            </div>
+            <div id="door-status" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Export für GitHub Pages (<code>kalender-daten.json</code>)</h2>
+          <p class="hint">
+            Speichere diese Datei als <code>kalender-daten.json</code> im selben GitHub-Ordner wie <code>index.html</code>,
+            damit alle Besucher deine Links, Texte, Musik-Ziele und das gewählte Design sehen.
+          </p>
+          <div class="actions" style="margin-bottom: 0.75rem;">
+            <button type="button" id="copy-json" class="btn btn-outline">JSON kopieren</button>
+          </div>
+          <pre id="json-preview" class="export-box"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_DOORS = "wimmel_adventskalender_doors_v1";
+    const STORAGE_KEY_SETTINGS = "wimmel_adventskalender_settings_v1";
+
+    const DEFAULT_POSITIONS = {
+      1:  { x: 11.5, y: 81.5, size: 6.5 },
+      2:  { x: 28.0, y: 86.5, size: 6.0 },
+      3:  { x: 38.5, y: 61.5, size: 6.0 },
+      4:  { x: 43.0, y: 83.0, size: 6.5 },
+      5:  { x: 47.5, y: 69.5, size: 5.5 },
+      6:  { x: 35.5, y: 34.5, size: 5.5 },
+      7:  { x: 54.0, y: 53.5, size: 5.5 },
+      8:  { x: 39.5, y: 40.5, size: 6.5 },
+      9:  { x: 61.5, y: 48.0, size: 5.5 },
+      10: { x: 65.5, y: 65.0, size: 5.5 },
+      11: { x: 73.5, y: 54.5, size: 6.0 },
+      12: { x: 52.0, y: 65.5, size: 5.5 },
+      13: { x: 23.0, y: 54.0, size: 5.5 },
+      14: { x: 16.5, y: 48.5, size: 6.0 },
+      15: { x: 58.0, y: 74.0, size: 5.5 },
+      16: { x: 51.5, y: 88.0, size: 6.5 },
+      17: { x: 68.0, y: 79.5, size: 6.5 },
+      18: { x: 84.0, y: 49.5, size: 6.0 },
+      19: { x: 85.0, y: 62.5, size: 6.5 },
+      20: { x: 89.5, y: 79.5, size: 6.5 },
+      21: { x: 75.5, y: 31.0, size: 5.5 },
+      22: { x: 14.5, y: 34.5, size: 6.0 },
+      23: { x: 56.5, y: 33.5, size: 5.5 },
+      24: { x: 51.5, y: 27.5, size: 7.0 }
+    };
+
+    function buildDefaultDoors() {
+      const list = [];
+      for (let d = 1; d <= 24; d++) {
+        const dd = String(d).padStart(2, "0");
+        const pos = DEFAULT_POSITIONS[d] || { x: 50, y: 50, size: 6 };
+        list.push({
+          day: d,
+          date: `2026-12-${dd}`,
+          mode: d % 3 === 0 ? "both" : d % 2 === 0 ? "music" : "text",
+          title: `Türchen ${d}`,
+          text: `Kleine Geschichte und Energiespar-Gedanke rund um Türchen ${d} im verschneiten Wimmel-Dorf.`,
+          mp3Href: `audio-${dd}.mp3`,
+          mp3Label: "Musik / MP3 abspielen",
+          img: `bild-${dd}.jpg`,
+          imgHref: `geschichte-${dd}.html`,
+          extraLabel: d % 3 === 0 ? "Zur Geschichte" : "",
+          extraHref: d % 3 === 0 ? `geschichte-${dd}.html` : "",
+          x: pos.x,
+          y: pos.y,
+          size: pos.size
+        });
+      }
+      return list;
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (!raw) return { theme: "wimmel-winter", code: "ER@RM" };
+        const parsed = JSON.parse(raw);
+        return {
+          theme: parsed.theme || "wimmel-winter",
+          code: parsed.code || "ER@RM"
+        };
+      } catch {
+        return { theme: "wimmel-winter", code: "ER@RM" };
+      }
+    }
+
+    function loadDoors() {
+      const defaults = buildDefaultDoors();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DOORS);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return defaults.map((def) => {
+          const found = parsed.find((x) => x.day === def.day);
+          return found ? { ...def, ...found } : def;
+        });
+      } catch {
+        return defaults;
+      }
+    }
+
+    let settings = loadSettings();
+    let doors = loadDoors();
+    let currentDay = 1;
+
+    const pickerEl = document.getElementById("door-picker");
+    const jsonPreviewEl = document.getElementById("json-preview");
+
+    function persistDoors() {
+      localStorage.setItem(STORAGE_KEY_DOORS, JSON.stringify(doors));
+      refreshJsonPreview();
+    }
+
+    function getExportPayload() {
+      return {
+        theme: settings.theme,
+        code: settings.code,
+        doors
+      };
+    }
+
+    function refreshJsonPreview() {
+      jsonPreviewEl.textContent = JSON.stringify(getExportPayload(), null, 2);
+    }
+
+    function renderDoorPicker() {
+      const defaults = buildDefaultDoors();
+      pickerEl.innerHTML = "";
+      doors.forEach((door) => {
+        const def = defaults.find((x) => x.day === door.day);
+        const isModified = JSON.stringify(door) !== JSON.stringify(def);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = door.day;
+        btn.className = "door-btn";
+        if (door.day === currentDay) btn.classList.add("active");
+        if (isModified) btn.classList.add("has-custom");
+        btn.addEventListener("click", () => {
+          currentDay = door.day;
+          fillForm(door);
+          renderDoorPicker();
+          document.getElementById("door-status").textContent = "";
+        });
+        pickerEl.appendChild(btn);
+      });
+    }
+
+    function fillForm(door) {
+      document.getElementById("editor-heading").textContent = `Türchen ${door.day} bearbeiten`;
+      document.getElementById("door-date").value = door.date;
+      document.getElementById("door-mode").value = door.mode || "both";
+      document.getElementById("door-title").value = door.title;
+      document.getElementById("door-text").value = door.text || "";
+      document.getElementById("door-mp3").value = door.mp3Href || "";
+      document.getElementById("door-mp3-label").value = door.mp3Label || "Musik / MP3 abspielen";
+      document.getElementById("door-img").value = door.img || "";
+      document.getElementById("door-img-href").value = door.imgHref || "";
+      document.getElementById("door-extra-label").value = door.extraLabel || "";
+      document.getElementById("door-extra-href").value = door.extraHref || "";
+      document.getElementById("door-x").value = door.x;
+      document.getElementById("door-y").value = door.y;
+      document.getElementById("door-size").value = door.size;
+    }
+
+    // Testweise alle 24 Türchen auf ein vergangenes Datum setzen
+    document.getElementById("unlock-all-test").addEventListener("click", () => {
+      const yesterday = new Date(Date.now() - 86400000);
+      const y = yesterday.getFullYear();
+      const m = String(yesterday.getMonth() + 1).padStart(2, "0");
+      const d = String(yesterday.getDate()).padStart(2, "0");
+      const testDate = `${y}-${m}-${d}`;
+
+      doors = doors.map((door) => ({ ...door, date: testDate }));
+      persistDoors();
+      fillForm(doors.find((x) => x.day === currentDay));
+      document.getElementById("test-status").textContent =
+        `Alle 24 Türchen testweise freigeschaltet (Datum auf ${testDate} gesetzt).`;
+    });
+
+    // Original-Dezemberdaten 2026-12-01 bis 2026-12-24 wiederherstellen
+    document.getElementById("restore-dates-test").addEventListener("click", () => {
+      doors = doors.map((door) => {
+        const dd = String(door.day).padStart(2, "0");
+        return { ...door, date: `2026-12-${dd}` };
+      });
+      persistDoors();
+      fillForm(doors.find((x) => x.day === currentDay));
+      document.getElementById("test-status").textContent =
+        "Original-Daten (1.–24.12.2026) wiederhergestellt.";
+    });
+
+    document.querySelectorAll('input[name="theme"]').forEach((radio) => {
+      radio.checked = radio.value === settings.theme;
+    });
+    document.getElementById("access-code").value = settings.code;
+
+    document.getElementById("save-settings").addEventListener("click", () => {
+      const selectedTheme = document.querySelector('input[name="theme"]:checked');
+      const codeVal = document.getElementById("access-code").value.trim() || "ER@RM";
+      settings = {
+        theme: selectedTheme ? selectedTheme.value : "wimmel-winter",
+        code: codeVal
+      };
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+      document.getElementById("settings-status").textContent = "Design und Schlüssel-Code gespeichert.";
+      refreshJsonPreview();
+    });
+
+    document.getElementById("door-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const updated = {
+        day: currentDay,
+        date: document.getElementById("door-date").value,
+        mode: document.getElementById("door-mode").value,
+        title: document.getElementById("door-title").value.trim(),
+        text: document.getElementById("door-text").value.trim(),
+        mp3Href: document.getElementById("door-mp3").value.trim(),
+        mp3Label: document.getElementById("door-mp3-label").value.trim() || "Musik / MP3 abspielen",
+        img: document.getElementById("door-img").value.trim(),
+        imgHref: document.getElementById("door-img-href").value.trim(),
+        extraLabel: document.getElementById("door-extra-label").value.trim(),
+        extraHref: document.getElementById("door-extra-href").value.trim(),
+        x: Number(document.getElementById("door-x").value),
+        y: Number(document.getElementById("door-y").value),
+        size: Number(document.getElementById("door-size").value)
+      };
+
+      doors = doors.map((d) => (d.day === currentDay ? updated : d));
+      persistDoors();
+      document.getElementById("door-status").textContent = `Türchen ${currentDay} gespeichert.`;
+      renderDoorPicker();
+    });
+
+    document.getElementById("reset-door").addEventListener("click", () => {
+      const def = buildDefaultDoors().find((d) => d.day === currentDay);
+      doors = doors.map((d) => (d.day === currentDay ? def : d));
+      persistDoors();
+      fillForm(def);
+      renderDoorPicker();
+      document.getElementById("door-status").textContent = `Türchen ${currentDay} zurückgesetzt.`;
+    });
+
+    document.getElementById("copy-json").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(jsonPreviewEl.textContent);
+        document.getElementById("door-status").textContent = "JSON in die Zwischenablage kopiert.";
+      } catch {
+        document.getElementById("door-status").textContent = "Bitte JSON markieren und kopieren.";
+      }
+    });
+
+    document.getElementById("download-json").addEventListener("click", () => {
+      const blob = new Blob([jsonPreviewEl.textContent], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kalender-daten.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderDoorPicker();
+    fillForm(doors.find((d) => d.day === currentDay));
+    refreshJsonPreview();
+  </script>
+</body>
+</html>

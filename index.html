@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter &amp; Energie – Adventskalender</title>
+  <style>
+    :root {
+      --bg-top: #dcebf7;
+      --bg-bottom: #f7fafc;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #526071;
+      --accent: #1d6f5f;
+      --accent-soft: #e6f4f1;
+      --sun: #f59e0b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 55%, #ffffff 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      margin: 0.25rem 0 0.5rem;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: #16324f;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 620px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .scene-wrap {
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px solid #cfe0ee;
+      border-radius: 24px;
+      padding: 1rem 1rem 0.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 28px rgba(22, 50, 79, 0.08);
+    }
+
+    .scene-svg {
+      width: 100%;
+      max-height: 260px;
+      display: block;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 1rem;
+    }
+
+    .door {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 145px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .door.open {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, var(--accent-soft) 100%);
+      cursor: pointer;
+    }
+
+    .door.open:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(29, 111, 95, 0.15);
+    }
+
+    .door.locked {
+      opacity: 0.78;
+      background: #f1f5f9;
+    }
+
+    .day-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #16324f;
+    }
+
+    .door.open .day-num {
+      color: var(--accent);
+    }
+
+    .door-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .door-badge {
+      display: inline-block;
+      margin-top: 0.65rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .door.open .door-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .door.locked .door-badge {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    /* Modal / Türchen-Inhalt */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.9rem;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal img.door-img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .modal-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .modal-links a {
+      text-decoration: none;
+      background: #16324f;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .modal-links a.secondary {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Schnee, Sonne &amp; Energiesparen</h1>
+      <p>
+        Jeden Tag ab <strong>0:00 Uhr</strong> öffnet sich ein neues Türchen – mit kleinen Ideen für den Alltag,
+        Geschichten, Bildern und Audio-Impulsen.
+      </p>
+    </header>
+
+    <!-- Gezeichnete Illustration: Verschneites Haus mit Solar-PV -->
+    <div class="scene-wrap">
+      <svg class="scene-svg" viewBox="0 0 800 230" role="img" aria-label="Gezeichnetes verschneites Haus mit Solar-PV-Anlage auf dem Dach">
+        <!-- Hintergrund-Schneehügel -->
+        <path d="M0 190 Q210 155 430 185 T800 175 L800 230 L0 230 Z" fill="#e8f2fa" />
+        <path d="M0 205 Q280 182 540 202 T800 195 L800 230 L0 230 Z" fill="#ffffff" />
+
+        <!-- Kleine Wintersonne -->
+        <circle cx="670" cy="52" r="24" fill="#fde68a" stroke="#f59e0b" stroke-width="3" />
+        <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">
+          <line x1="670" y1="14" x2="670" y2="22" />
+          <line x1="670" y1="82" x2="670" y2="90" />
+          <line x1="632" y1="52" x2="640" y2="52" />
+          <line x1="700" y1="52" x2="708" y2="52" />
+        </g>
+
+        <!-- Tannenbäume im Schnee -->
+        <g fill="#2d6a4f" stroke="#1b4332" stroke-width="2.5" stroke-linejoin="round">
+          <polygon points="120,115 88,160 152,160" />
+          <polygon points="120,138 82,188 158,188" />
+          <polygon points="620,125 592,165 648,165" />
+          <polygon points="620,145 586,190 654,190" />
+        </g>
+
+        <!-- Gezeichnetes Haus -->
+        <g stroke="#1e293b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Schornstein -->
+          <rect x="465" y="54" width="24" height="42" fill="#cbd5e1" />
+          <!-- Hauswand -->
+          <rect x="300" y="106" width="200" height="86" rx="4" fill="#fffbeb" />
+          <!-- Dach -->
+          <polygon points="282,110 400,44 518,110" fill="#334155" />
+          <!-- Schneehaube auf dem Dach -->
+          <path d="M286 108 Q325 76 365 92 Q400 52 438 88 Q478 72 514 108 L502 113 Q472 88 438 102 Q400 72 365 104 Q328 90 296 113 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+
+          <!-- Solar-PV-Module auf der rechten Dachseite -->
+          <g transform="translate(412, 74) rotate(28)">
+            <rect x="0" y="0" width="68" height="34" rx="3" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.5" />
+            <line x1="22.6" y1="0" x2="22.6" y2="34" stroke="#93c5fd" stroke-width="1.5" />
+            <line x1="45.3" y1="0" x2="45.3" y2="34" stroke="#93c5fd" stroke-width="1.5" />
+            <line x1="0" y1="17" x2="68" y2="17" stroke="#93c5fd" stroke-width="1.5" />
+          </g>
+
+          <!-- Tür & warmes Fenster -->
+          <rect x="330" y="136" width="34" height="56" rx="3" fill="#b45309" />
+          <rect x="392" y="132" width="46" height="36" rx="4" fill="#fde047" />
+          <line x1="415" y1="132" x2="415" y2="168" stroke="#1e293b" stroke-width="2.5" />
+          <line x1="392" y1="150" x2="438" y2="150" stroke="#1e293b" stroke-width="2.5" />
+        </g>
+
+        <!-- Schneeflocken -->
+        <g fill="#ffffff" opacity="0.9">
+          <circle cx="95" cy="48" r="3.5" />
+          <circle cx="215" cy="36" r="2.5" />
+          <circle cx="255" cy="78" r="3" />
+          <circle cx="545" cy="42" r="3" />
+          <circle cx="735" cy="96" r="3.5" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Türchen-Raster -->
+    <div id="calendar-grid" class="calendar-grid"></div>
+  </div>
+
+  <!-- Ansicht beim Öffnen eines Türchens -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button id="close-modal" class="close-btn" aria-label="Schließen">&times;</button>
+      <h2 id="modal-title">Türchen</h2>
+      <p id="modal-text"></p>
+      <a id="modal-img-link" href="#" target="_blank" rel="noopener">
+        <img id="modal-img" class="door-img" src="" alt="" />
+      </a>
+      <div id="modal-links" class="modal-links"></div>
+    </div>
+  </div>
+
+  <script>
+    // Beispiel-Daten für Dezember 2026 (jedes Türchen öffnet ab 00:00:00 Uhr des jeweiligen Tages)
+    const doors = [
+      {
+        day: 1,
+        date: "2026-12-01",
+        title: "Türchen 1: Der leise Stromfresser",
+        text: "Heute schauen wir, welche Geräte im Standby still mitlaufen.",
+        img: "bild-01.jpg",
+        imgHref: "geschichte-01.html",
+        links: [
+          { label: "Geschichte lesen", href: "geschichte-01.html", secondary: false },
+          { label: "MP3-Impuls anhören", href: "audio-01.mp3", secondary: true }
+        ]
+      },
+      {
+        day: 2,
+        date: "2026-12-02",
+        title: "Türchen 2: Mittags-Sonne für die PV",
+        text: "Wenn die Sonne scheint, freut sich die Waschmaschine besonders.",
+        img: "bild-02.jpg",
+        imgHref: "geschichte-02.html",
+        links: [
+          { label: "Zur Geschichte", href: "geschichte-02.html", secondary: false },
+          { label: "Audio-Datei (MP3)", href: "audio-02.mp3", secondary: true }
+        ]
+      },
+      {
+        day: 8,
+        date: "2026-12-08",
+        title: "Türchen 8: Warmes Zuhause, kühler Flur",
+        text: "Ein Grad weniger im Wohnzimmer spart – und ein Pullover im Schnee sieht sowieso gemütlich aus.",
+        img: "bild-08.jpg",
+        imgHref: "geschichte-08.html",
+        links: [
+          { label: "Wintergeschichte öffnen", href: "geschichte-08.html", secondary: false },
+          { label: "MP3 anhören", href: "audio-08.mp3", secondary: true },
+          { label: "Energietipp-Link", href: "https://example.com", secondary: false }
+        ]
+      },
+      {
+        day: 24,
+        date: "2026-12-24",
+        title: "Türchen 24: Lichterfest mit Köpfchen",
+        text: "Zum Abschluss eine kleine Weihnachtsgeschichte rund um Licht, Wärme und Sonne.",
+        img: "bild-24.jpg",
+        imgHref: "geschichte-24.html",
+        links: [
+          { label: "Weihnachtsgeschichte lesen", href: "geschichte-24.html", secondary: false },
+          { label: "MP3-Abschlussfolge", href: "audio-24.mp3", secondary: true }
+        ]
+      }
+    ];
+
+    // Falls du alle 24 Tage anzeigen willst, füllen wir fehlende Tage automatisch auf
+    for (let d = 1; d <= 24; d++) {
+      if (!doors.some((item) => item.day === d)) {
+        const dayStr = String(d).padStart(2, "0");
+        doors.push({
+          day: d,
+          date: `2026-12-${dayStr}`,
+          title: `Türchen ${d}`,
+          text: `Energiespar-Idee für Tag ${d}.`,
+          img: `bild-${dayStr}.jpg`,
+          imgHref: `geschichte-${dayStr}.html`,
+          links: [
+            { label: "Geschichte lesen", href: `geschichte-${dayStr}.html`, secondary: false },
+            { label: "MP3 anhören", href: `audio-${dayStr}.mp3`, secondary: true }
+          ]
+        });
+      }
+    }
+    doors.sort((a, b) => a.day - b.day);
+
+    function isUnlocked(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const unlockAt = new Date(y, m - 1, d, 0, 0, 0, 0);
+      return new Date() >= unlockAt;
+    }
+
+    const grid = document.getElementById("calendar-grid");
+    const backdrop = document.getElementById("modal-backdrop");
+    const closeBtn = document.getElementById("close-modal");
+
+    doors.forEach((door) => {
+      const unlocked = isUnlocked(door.date);
+      const card = document.createElement("div");
+      card.className = `door ${unlocked ? "open" : "locked"}`;
+
+      const formattedDate = new Date(door.date + "T00:00:00").toLocaleDateString("de-DE", {
+        day: "2-digit",
+        month: "2-digit"
+      });
+
+      card.innerHTML = `
+        <div class="day-num">${door.day}</div>
+        <div class="door-status">
+          ${unlocked ? "Bereit zum Öffnen" : `Öffnet am ${formattedDate}<br>ab 0:00 Uhr`}
+        </div>
+        <span class="door-badge">${unlocked ? "Offen" : "Geschlossen"}</span>
+      `;
+
+      if (unlocked) {
+        card.addEventListener("click", () => openDoorModal(door));
+      }
+
+      grid.appendChild(card);
+    });
+
+    function openDoorModal(door) {
+      document.getElementById("modal-title").textContent = door.title;
+      document.getElementById("modal-text").textContent = door.text;
+
+      const img = document.getElementById("modal-img");
+      const imgLink = document.getElementById("modal-img-link");
+      img.src = door.img;
+      img.alt = door.title;
+      imgLink.href = door.imgHref;
+
+      const linksContainer = document.getElementById("modal-links");
+      linksContainer.innerHTML = "";
+      door.links.forEach((lnk) => {
+        const a = document.createElement("a");
+        a.href = lnk.href;
+        a.textContent = lnk.label;
+        a.target = "_blank";
+        a.rel = "noopener";
+        if (lnk.secondary) a.classList.add("secondary");
+        linksContainer.appendChild(a);
+      });
+
+      backdrop.classList.add("show");
+    }
+
+    closeBtn.addEventListener("click", () => backdrop.classList.remove("show"));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("show");
+    });
+  </script>
+</body>
+</html>
