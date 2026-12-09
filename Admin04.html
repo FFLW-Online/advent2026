@@ -3,465 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Schnee, Sonne &amp; Wimmel-Geschichten – Adventskalender</title>
+  <title>Master-Seite – Adventskalender</title>
   <style>
-    :root {
-      --bg-top: #dcebf7;
-      --bg-bottom: #f7fafc;
-      --panel: #ffffff;
-      --ink: #162536;
-      --muted: #526377;
-      --accent: #1d6f5f;
-      --accent-soft: #e6f4f1;
-      --glow: rgba(255, 240, 150, 0.92);
-      --border: #cbd5e1;
-      --smoke-opacity: 0.55;
-    }
-
-    body.theme-abend-lichter {
-      --bg-top: #1b2a4a;
-      --bg-bottom: #334e68;
-      --panel: #f8fafc;
-      --ink: #102a43;
-      --muted: #486581;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --glow: rgba(255, 224, 102, 0.98);
-      --border: #9fb3c8;
-      --smoke-opacity: 0.72;
-    }
-
-    body.theme-sonnen-frost {
-      --bg-top: #e0f2fe;
-      --bg-bottom: #fffbeb;
-      --panel: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --glow: rgba(254, 240, 138, 0.95);
-      --border: #bae6fd;
-      --smoke-opacity: 0.45;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-      color: var(--ink);
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 65%, #ffffff 100%);
-      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1.5rem 1rem 4rem;
     }
-
-    .container {
+    .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 1.5rem 1rem 3.5rem;
     }
-
-    header {
-      margin-bottom: 1rem;
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
     }
-
-    header h1 {
+    .card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: #334155;
+    }
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 75px; }
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 0.9rem;
+      align-items: center;
+    }
+    .checkbox-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       margin: 0;
-      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
-      color: var(--ink);
+      cursor: pointer;
     }
-
-    body.theme-abend-lichter header h1,
-    body.theme-abend-lichter header p {
-      color: #f0f4f8;
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      padding: 0.5rem 0.9rem;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
-
-    header p {
-      margin: 0.25rem 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+    .btn.primary {
+      background: #1d6f5f;
+      color: #fff;
+      border-color: #1d6f5f;
     }
-
-    /* Wimmelbild-Bühne ohne Abschneiden oben/unten */
-    .stage-box {
+    .stage-editor {
       position: relative;
       width: 100%;
+      border-radius: 14px;
       overflow: hidden;
-      border-radius: 20px;
-      border: 2px solid var(--border);
-      background: #e8f1f8;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
-      touch-action: none;
+      border: 2px solid #94a3b8;
+      margin-top: 0.75rem;
       user-select: none;
+      touch-action: none;
+      background: #e2e8f0;
     }
-
-    .canvas-transform {
-      position: relative;
-      width: 100%;
-      transform-origin: 0 0;
-      transition: transform 0.08s ease-out;
-    }
-
-    .wimmel-img {
+    .stage-editor img {
       width: 100%;
       height: auto;
-      object-fit: contain;
       display: block;
       pointer-events: none;
     }
-
-    #hotspots-layer {
+    #editor-pins {
       position: absolute;
       inset: 0;
+      z-index: 5;
     }
-
-    /* Feiner Rauch / Leben im Bild */
-    .smoke-puff {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 72%);
-      opacity: 0;
-      pointer-events: none;
-      animation: riseSmoke 4.5s infinite ease-out;
-    }
-
-    .smoke-1 { left: 54.5%; top: 53%; animation-delay: 0s; }
-    .smoke-2 { left: 55.2%; top: 51%; animation-delay: 1.5s; }
-    .smoke-3 { left: 54.8%; top: 49%; animation-delay: 3s; }
-
-    @keyframes riseSmoke {
-      0% {
-        transform: translate(0, 0) scale(0.6);
-        opacity: 0;
-      }
-      25% {
-        opacity: var(--smoke-opacity);
-      }
-      100% {
-        transform: translate(12px, -36px) scale(1.7);
-        opacity: 0;
-      }
-    }
-
-    /* Türchen-Hotspots */
-    .hotspot {
+    .drag-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      border-radius: 12px;
-      border: 2px dashed rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      border: 2px solid #fff;
+      background: rgba(29, 111, 95, 0.85);
       color: #fff;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      cursor: grab;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      touch-action: none;
     }
-
-    .hotspot.no-label {
-      color: transparent;
-      text-shadow: none;
-    }
-
-    .hotspot.locked {
-      border-style: dotted;
-      background: rgba(15, 23, 42, 0.12);
-      opacity: 0.72;
-    }
-
-    .hotspot.unlocked:hover,
-    .hotspot.unlocked:focus-visible {
-      transform: translate(-50%, -50%) scale(1.1) rotate(-1.5deg);
-      background: rgba(255, 248, 200, 0.35);
-      box-shadow: 0 0 18px var(--glow);
-      border-color: #fff;
-      outline: none;
-    }
-
-    /* Helles Licht & Bewegung beim Aufgehen */
-    .hotspot.opening {
-      animation: doorSwingGlow 1.1s ease-in-out;
-      background: radial-gradient(circle, #ffffff 0%, var(--glow) 60%, rgba(255, 215, 0, 0.45) 100%);
-      box-shadow: 0 0 34px 12px var(--glow);
-      border-color: #fff;
-      z-index: 15;
-    }
-
-    @keyframes doorSwingGlow {
-      0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-      25%  { transform: translate(-50%, -50%) scale(1.2) rotate(-7deg); }
-      55%  { transform: translate(-50%, -50%) scale(1.24) rotate(5deg); }
-      100% { transform: translate(-50%, -50%) scale(1.06) rotate(0deg); }
-    }
-
-    /* Dezent wie eine Signatur unten rechts im Bild */
-    .signature-admin-btn {
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
+    .drag-pin.dragging {
+      cursor: grabbing;
       z-index: 20;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.28);
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 0.68rem;
-      font-weight: 800;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0.45;
-      transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      transform: translate(-50%, -50%) scale(1.08);
     }
-
-    .signature-admin-btn:hover {
-      opacity: 0.95;
-      background: rgba(15, 23, 42, 0.65);
-      color: #fff;
-      transform: scale(1.1);
+    .drag-pin.active-door {
+      background: #d97706;
+      z-index: 12;
     }
-
-    /* Untere Steuerleiste (optional ausblendbar) */
-    .toolbar {
+    .drag-pin.no-label {
+      color: transparent;
+    }
+    .status-note {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1d6f5f;
+      margin-left: 0.5rem;
+    }
+    .fine-move-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
-      margin-top: 0.85rem;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.5rem 0.75rem;
-      backdrop-filter: blur(6px);
-    }
-
-    .toolbar.hidden {
-      display: none;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 9px;
-      padding: 0.42rem 0.75rem;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .zoom-readout {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 0 0.25rem;
-    }
-
-    /* Lupe am Desktop */
-    .loupe-lens {
-      position: fixed;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      border: 3px solid #ffffff;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 16px rgba(255, 255, 255, 0.4);
-      pointer-events: none;
-      display: none;
-      z-index: 40;
-      background-repeat: no-repeat;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 60;
-    }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--panel);
-      color: var(--ink);
-      border-radius: 20px;
-      max-width: 520px;
-      width: 100%;
-      padding: 1.5rem;
-      position: relative;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.3);
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.9rem;
-      border: none;
-      background: #e2e8f0;
-      color: #1e293b;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.25rem;
-      cursor: pointer;
-    }
-
-    .modal img.door-thumb {
-      width: 100%;
-      max-height: 210px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin: 0.75rem 0 1rem;
-    }
-
-    .modal-text {
-      line-height: 1.55;
-      margin: 0.5rem 0 1rem;
-    }
-
-    .modal-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      margin-top: 1rem;
-    }
-
-    .modal-links a {
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.7rem 1rem;
-      border-radius: 10px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .modal-links a.secondary {
-      background: #1e293b;
-    }
-
-    .code-input {
-      width: 100%;
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 1rem;
-      margin: 0.6rem 0;
-    }
-
-    .error-msg {
-      color: #b91c1c;
-      font-size: 0.88rem;
-      font-weight: 700;
-      min-height: 1.2em;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: #334155;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1>Master-Seite (Admin04)</h1>
       <div>
-        <h1>Schnee, Sonne &amp; Wimmel-Geschichten</h1>
-        <p>Entdecke die 24 Türchen im Bild – jedes öffnet ab 0:00 Uhr seines Tages mit dem Schlüssel-Code.</p>
+        <a href="index.html" class="btn">Zur Kalender-Ansicht</a>
+        <button type="button" id="save-all" class="btn primary">Speichern</button>
+        <button type="button" id="download-json" class="btn">kalender-daten.json laden</button>
+        <span id="save-note" class="status-note"></span>
       </div>
-    </header>
+    </div>
 
-    <div id="stage-box" class="stage-box">
-      <div id="canvas-transform" class="canvas-transform">
-        <img
-          id="wimmel-img"
-          class="wimmel-img"
-          src="Adventskalender-Wimmelbild.jpeg"
-          alt="Verschneites Wimmelbild mit Burg, Solar-PV-Dächern und 24 nummerierten Türchen"
-        />
-        <span class="smoke-puff smoke-1"></span>
-        <span class="smoke-puff smoke-2"></span>
-        <span class="smoke-puff smoke-3"></span>
-        <div id="hotspots-layer"></div>
+    <div class="card">
+      <h2>Allgemeine Einstellungen &amp; Codes</h2>
+      <div class="grid-3">
+        <div>
+          <label for="setting-theme">Stimmung / Theme</label>
+          <select id="setting-theme">
+            <option value="wimmel-winter">Wimmel-Winter</option>
+            <option value="abend-lichter">Abend-Lichter</option>
+            <option value="sonnen-frost">Sonnen-Frost</option>
+          </select>
+        </div>
+        <div>
+          <label for="setting-bg-img">Wimmelbild-Datei (z. B. anderes Bild)</label>
+          <input type="text" id="setting-bg-img" placeholder="Adventskalender-Wimmelbild.jpeg" />
+        </div>
+        <div>
+          <label for="setting-door-code">Türchen-Code unten links (z. B. earm)</label>
+          <input type="text" id="setting-door-code" />
+        </div>
+        <div>
+          <label for="setting-admin-code">Admin-Code (für das kleine A)</label>
+          <input type="text" id="setting-admin-code" />
+        </div>
       </div>
 
-      <button
-        type="button"
-        id="open-admin-gate"
-        class="signature-admin-btn"
-        aria-label="Admin-Bereich"
-        title="Admin-Bereich"
-      >A</button>
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="setting-code-enabled" /> Türchen-Code unten links aktiv</label>
+        <label><input type="checkbox" id="setting-show-numbers" /> Nummern auf dem Wimmelbild anzeigen</label>
+      </div>
     </div>
 
-    <div id="bottom-toolbar" class="toolbar" role="region" aria-label="Ansicht und Werkzeuge">
-      <button type="button" id="toggle-loupe" class="btn">Lupe: Aus</button>
-      <button type="button" id="toggle-pan" class="btn">Verschieben: Auto</button>
-      <button type="button" id="zoom-in" class="btn">Zoom +</button>
-      <button type="button" id="zoom-out" class="btn">Zoom -</button>
-      <button type="button" id="zoom-reset" class="btn">Ansicht reset</button>
-      <span id="zoom-readout" class="zoom-readout">100%</span>
-      <button type="button" id="stop-secret-audio" class="btn active" style="display: none;">Audio Stopp</button>
+    <div class="card">
+      <h2>Türchen mit der Maus verschieben</h2>
+      <p style="margin: 0.25rem 0 0.5rem; color: #475569; font-size: 0.9rem;">
+        Ziehe ein Türchen direkt auf die schwarze Zahl im Bild – oder nutze unten die Feinschieber.
+      </p>
+      <div id="editor-stage" class="stage-editor">
+        <img id="editor-img" src="Adventskalender-Wimmelbild.jpeg" alt="Wimmelbild Editor" />
+        <div id="editor-pins"></div>
+      </div>
+
+      <div class="fine-move-row">
+        <strong id="coord-readout">Türchen 1: X 11.5% / Y 81.5%</strong>
+        <button type="button" class="btn" data-nudge="x:-0.5">&larr; X</button>
+        <button type="button" class="btn" data-nudge="x:0.5">X &rarr;</button>
+        <button type="button" class="btn" data-nudge="y:-0.5">&uarr; Y</button>
+        <button type="button" class="btn" data-nudge="y:0.5">Y &darr;</button>
+      </div>
     </div>
 
-    <div id="loupe-lens" class="loupe-lens" aria-hidden="true"></div>
-  </div>
+    <div class="card">
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div>
+          <label for="door-select">Türchen bearbeiten</label>
+          <select id="door-select"></select>
+        </div>
+        <div>
+          <label for="door-mode">Modus</label>
+          <select id="door-mode">
+            <option value="music">Nur Musik (geheimer Player)</option>
+            <option value="text">Nur Text / Bild / Link</option>
+            <option value="both">Musik im Hintergrund + Text/Link</option>
+          </select>
+        </div>
+        <div>
+          <label for="door-date">Freischalt-Datum (ab 0:00 Uhr)</label>
+          <input type="date" id="door-date" />
+        </div>
+        <div>
+          <label for="door-size">Feldgröße (%)</label>
+          <input type="number" id="door-size" min="2" max="18" step="0.5" />
+        </div>
+      </div>
 
-  <!-- Geheimer Hintergrund-Audio-Player -->
-  <audio id="secret-audio-player" preload="none" style="display: none;"></audio>
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div>
+          <label for="door-title">Titel</label>
+          <input type="text" id="door-title" />
+        </div>
+        <div>
+          <label for="door-mp3">MP3-Pfad (z. B. audio/lied-01.mp3)</label>
+          <input type="text" id="door-mp3" />
+        </div>
+      </div>
 
-  <!-- Code-Abfrage Modal (Türchen & Admin) -->
-  <div id="code-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <button type="button" id="close-code" class="close-btn" aria-label="Schließen">&times;</button>
-      <h2 id="code-heading">Schlüssel-Code eingeben</h2>
-      <p id="code-prompt">Bitte gib den Code ein:</p>
-      <input type="text" id="code-input" class="code-input" placeholder="Code eingeben..." autocomplete="off" />
-      <div id="code-error" class="error-msg"></div>
-      <button type="button" id="submit-code" class="btn active" style="width: 100%; justify-content: center;">
-        Bestätigen
-      </button>
-    </div>
-  </div>
+      <div style="margin-bottom: 1rem;">
+        <label for="door-text">Text / Geschichte</label>
+        <textarea id="door-text"></textarea>
+      </div>
 
-  <!-- Türchen-Inhalt Modal (für Text / Geschichte / Links) -->
-  <div id="door-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <button type="button" id="close-door" class="close-btn" aria-label="Schließen">&times;</button>
-      <h2 id="door-title">Türchen</h2>
-      <p id="door-text" class="modal-text"></p>
-
-      <a id="door-img-link" href="#" target="_blank" rel="noopener">
-        <img id="door-img" class="door-thumb" src="" alt="" />
-      </a>
-
-      <div id="door-links" class="modal-links"></div>
+      <div class="grid-2">
+        <div>
+          <label for="door-extra-label">Zusatz-Button Text</label>
+          <input type="text" id="door-extra-label" />
+        </div>
+        <div>
+          <label for="door-extra-href">Zusatz-Button Link</label>
+          <input type="text" id="door-extra-href" />
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY_DOORS = "wimmel_adventskalender_doors_v1";
     const STORAGE_KEY_SETTINGS = "wimmel_adventskalender_settings_v1";
-    const FALLBACK_IMG = "wimmelbild.jpg";
 
     const DEFAULT_POSITIONS = {
       1:  { x: 11.5, y: 81.5, size: 6.5 },
@@ -515,27 +329,43 @@
       return list;
     }
 
-    async function loadKalenderState() {
-      let state = {
-        theme: "wimmel-winter",
-        code: "ER@RM",
-        adminCode: "Advent@26",
-        showNumbers: true,
-        showToolbar: false,
-        doors: buildDefaultDoors()
-      };
+    let settings = {
+      theme: "wimmel-winter",
+      backgroundImage: "Adventskalender-Wimmelbild.jpeg",
+      code: "earm",
+      codeEnabled: true,
+      adminCode: "Advent@26",
+      showNumbers: true
+    };
+    let doors = buildDefaultDoors();
+    let selectedDay = 1;
+    let draggingDay = null;
 
+    const editorStage = document.getElementById("editor-stage");
+    const editorImg = document.getElementById("editor-img");
+    const pinsContainer = document.getElementById("editor-pins");
+    const coordReadout = document.getElementById("coord-readout");
+
+    function updateCoordReadout() {
+      const d = doors.find((x) => x.day === selectedDay);
+      if (d) {
+        coordReadout.textContent = `Türchen ${d.day}: X ${d.x}% / Y ${d.y}%`;
+      }
+    }
+
+    async function init() {
       try {
         const res = await fetch("./kalender-daten.json", { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
-          if (json.theme) state.theme = json.theme;
-          if (json.code) state.code = json.code;
-          if (json.adminCode) state.adminCode = json.adminCode;
-          if (typeof json.showNumbers === "boolean") state.showNumbers = json.showNumbers;
-          if (typeof json.showToolbar === "boolean") state.showToolbar = json.showToolbar;
+          if (json.theme) settings.theme = json.theme;
+          if (json.backgroundImage) settings.backgroundImage = json.backgroundImage;
+          if (typeof json.code === "string") settings.code = json.code;
+          if (typeof json.codeEnabled === "boolean") settings.codeEnabled = json.codeEnabled;
+          if (json.adminCode) settings.adminCode = json.adminCode;
+          if (typeof json.showNumbers === "boolean") settings.showNumbers = json.showNumbers;
           if (Array.isArray(json.doors)) {
-            state.doors = state.doors.map((def) => {
+            doors = doors.map((def) => {
               const found = json.doors.find((x) => x.day === def.day);
               return found ? { ...def, ...found } : def;
             });
@@ -544,371 +374,209 @@
       } catch {}
 
       try {
-        const rawSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        if (rawSettings) {
-          const parsed = JSON.parse(rawSettings);
-          if (parsed.theme) state.theme = parsed.theme;
-          if (parsed.code) state.code = parsed.code;
-          if (parsed.adminCode) state.adminCode = parsed.adminCode;
-          if (typeof parsed.showNumbers === "boolean") state.showNumbers = parsed.showNumbers;
-          if (typeof parsed.showToolbar === "boolean") state.showToolbar = parsed.showToolbar;
-        }
-        const rawDoors = localStorage.getItem(STORAGE_KEY_DOORS);
-        if (rawDoors) {
-          const parsedDoors = JSON.parse(rawDoors);
-          state.doors = state.doors.map((def) => {
-            const found = parsedDoors.find((x) => x.day === def.day);
+        const rs = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (rs) settings = { ...settings, ...JSON.parse(rs) };
+        const rd = localStorage.getItem(STORAGE_KEY_DOORS);
+        if (rd) {
+          const parsed = JSON.parse(rd);
+          doors = doors.map((def) => {
+            const found = parsed.find((x) => x.day === def.day);
             return found ? { ...def, ...found } : def;
           });
         }
       } catch {}
 
-      return state;
+      document.getElementById("setting-theme").value = settings.theme;
+      document.getElementById("setting-bg-img").value = settings.backgroundImage || "Adventskalender-Wimmelbild.jpeg";
+      editorImg.src = settings.backgroundImage || "Adventskalender-Wimmelbild.jpeg";
+      document.getElementById("setting-door-code").value = settings.code;
+      document.getElementById("setting-admin-code").value = settings.adminCode;
+      document.getElementById("setting-code-enabled").checked = settings.codeEnabled;
+      document.getElementById("setting-show-numbers").checked = settings.showNumbers;
+
+      const selectEl = document.getElementById("door-select");
+      selectEl.innerHTML = doors.map((d) => `<option value="${d.day}">Türchen ${d.day}</option>`).join("");
+      selectEl.value = String(selectedDay);
+
+      loadDoorForm(selectedDay);
+      renderPins();
+      updateCoordReadout();
     }
 
-    function isUnlocked(dateStr) {
-      const [y, m, d] = dateStr.split("-").map(Number);
-      const unlockAt = new Date(y, m - 1, d, 0, 0, 0, 0);
-      return new Date() >= unlockAt;
+    function loadDoorForm(day) {
+      selectedDay = Number(day);
+      const d = doors.find((x) => x.day === selectedDay);
+      if (!d) return;
+      document.getElementById("door-mode").value = d.mode || "music";
+      document.getElementById("door-date").value = d.date || "";
+      document.getElementById("door-size").value = d.size || 6;
+      document.getElementById("door-title").value = d.title || "";
+      document.getElementById("door-mp3").value = d.mp3Href || "";
+      document.getElementById("door-text").value = d.text || "";
+      document.getElementById("door-extra-label").value = d.extraLabel || "";
+      document.getElementById("door-extra-href").value = d.extraHref || "";
+      updateCoordReadout();
     }
 
-    let state = null;
-    let doorUnlockedInSession = false;
-    let codePurpose = null;
-    let pendingDoor = null;
-
-    const secretAudio = document.getElementById("secret-audio-player");
-    const stopAudioBtn = document.getElementById("stop-secret-audio");
-    const bottomToolbar = document.getElementById("bottom-toolbar");
-
-    function playSecretAudio(mp3Url) {
-      if (!mp3Url) return;
-      secretAudio.src = mp3Url;
-      secretAudio.play().then(() => {
-        stopAudioBtn.style.display = "inline-flex";
-        bottomToolbar.classList.remove("hidden");
-      }).catch(() => {});
+    function writeFormToDoor() {
+      const d = doors.find((x) => x.day === selectedDay);
+      if (!d) return;
+      d.mode = document.getElementById("door-mode").value;
+      d.date = document.getElementById("door-date").value;
+      d.size = Number(document.getElementById("door-size").value) || 6;
+      d.title = document.getElementById("door-title").value;
+      d.mp3Href = document.getElementById("door-mp3").value.trim();
+      d.text = document.getElementById("door-text").value;
+      d.extraLabel = document.getElementById("door-extra-label").value.trim();
+      d.extraHref = document.getElementById("door-extra-href").value.trim();
     }
 
-    stopAudioBtn.addEventListener("click", () => {
-      secretAudio.pause();
-      secretAudio.currentTime = 0;
-      stopAudioBtn.style.display = "none";
-      if (!state.showToolbar) {
-        bottomToolbar.classList.add("hidden");
-      }
-    });
+    function renderPins() {
+      pinsContainer.innerHTML = "";
+      doors.forEach((d) => {
+        const pin = document.createElement("div");
+        pin.className = [
+          "drag-pin",
+          d.day === selectedDay ? "active-door" : "",
+          draggingDay === d.day ? "dragging" : "",
+          settings.showNumbers ? "" : "no-label"
+        ].filter(Boolean).join(" ");
+        pin.style.left = `${d.x}%`;
+        pin.style.top = `${d.y}%`;
+        pin.style.width = `${d.size}%`;
+        pin.style.height = `${d.size * 1.15}%`;
+        pin.textContent = d.day;
 
-    secretAudio.addEventListener("ended", () => {
-      stopAudioBtn.style.display = "none";
-      if (!state.showToolbar) {
-        bottomToolbar.classList.add("hidden");
-      }
-    });
-
-    const wimmelImg = document.getElementById("wimmel-img");
-    wimmelImg.addEventListener("load", updateLoupeImage);
-    wimmelImg.addEventListener("error", () => {
-      if (!wimmelImg.src.endsWith(FALLBACK_IMG)) {
-        wimmelImg.src = FALLBACK_IMG;
-        updateLoupeImage();
-      }
-    });
-
-    function applyTheme(themeName) {
-      document.body.classList.remove("theme-wimmel-winter", "theme-abend-lichter", "theme-sonnen-frost");
-      document.body.classList.add(`theme-${themeName || "wimmel-winter"}`);
-    }
-
-    function applyUIVisibility() {
-      bottomToolbar.classList.toggle("hidden", !state.showToolbar);
-    }
-
-    function renderHotspots() {
-      const layer = document.getElementById("hotspots-layer");
-      layer.innerHTML = "";
-
-      state.doors.forEach((door) => {
-        const openNow = isUnlocked(door.date);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `hotspot ${openNow ? "unlocked" : "locked"} ${state.showNumbers ? "" : "no-label"}`;
-        btn.style.left = `${door.x}%`;
-        btn.style.top = `${door.y}%`;
-        btn.style.width = `${door.size}%`;
-        btn.style.height = `${door.size * 1.15}%`;
-        btn.textContent = door.day;
-
-        const dateLabel = new Date(`${door.date}T00:00:00`).toLocaleDateString("de-DE", {
-          day: "2-digit",
-          month: "2-digit"
-        });
-        btn.title = openNow
-          ? `Türchen ${door.day} öffnen`
-          : `Türchen ${door.day} öffnet am ${dateLabel} ab 0:00 Uhr`;
-
-        btn.addEventListener("click", (e) => {
-          if (didDragMove) return;
+        pin.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
           e.stopPropagation();
-          if (!openNow) {
-            alert(`Türchen ${door.day} ist noch geschlossen und öffnet am ${dateLabel} ab 0:00 Uhr.`);
-            return;
-          }
-          triggerDoorOpen(door, btn);
+          draggingDay = d.day;
+          selectedDay = d.day;
+          document.getElementById("door-select").value = String(d.day);
+          loadDoorForm(d.day);
+          renderPins();
         });
 
-        layer.appendChild(btn);
+        pinsContainer.appendChild(pin);
       });
     }
 
-    function openCodeModal(purpose, doorObj = null) {
-      codePurpose = purpose;
-      pendingDoor = doorObj;
-      document.getElementById("code-input").value = "";
-      document.getElementById("code-error").textContent = "";
-
-      if (purpose === "admin") {
-        document.getElementById("code-heading").textContent = "Admin-Zugangscode";
-        document.getElementById("code-prompt").textContent = "Bitte gib den Code für die Master-Seite ein:";
-      } else {
-        document.getElementById("code-heading").textContent = "Schlüssel-Code eingeben";
-        document.getElementById("code-prompt").textContent =
-          "Dieses Türchen ist freigeschaltet. Bitte gib den Schlüssel-Code ein:";
-      }
-
-      document.getElementById("code-backdrop").classList.add("show");
-      document.getElementById("code-input").focus();
-    }
-
-    function executeDoorAction(door) {
-      const showText = door.mode === "text" || door.mode === "both";
-      const showMusic = door.mode === "music" || door.mode === "both";
-
-      if (showMusic && door.mp3Href) {
-        playSecretAudio(door.mp3Href);
-      }
-      if (showText) {
-        showDoorModal(door);
+    function movePinToClientPoint(clientX, clientY) {
+      if (draggingDay === null) return;
+      const rect = editorStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const xPct = Math.min(98.5, Math.max(1.5, ((clientX - rect.left) / rect.width) * 100));
+      const yPct = Math.min(98.5, Math.max(1.5, ((clientY - rect.top) / rect.height) * 100));
+      const target = doors.find((x) => x.day === draggingDay);
+      if (target) {
+        target.x = Number(xPct.toFixed(1));
+        target.y = Number(yPct.toFixed(1));
+        renderPins();
+        updateCoordReadout();
       }
     }
-
-    function triggerDoorOpen(door, btnEl) {
-      btnEl.classList.add("opening");
-      setTimeout(() => {
-        btnEl.classList.remove("opening");
-        if (doorUnlockedInSession || !state.code) {
-          executeDoorAction(door);
-        } else {
-          openCodeModal("door", door);
-        }
-      }, 450);
-    }
-
-    document.getElementById("open-admin-gate").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openCodeModal("admin", null);
-    });
-
-    function showDoorModal(door) {
-      document.getElementById("door-title").textContent = door.title;
-
-      const textEl = document.getElementById("door-text");
-      if (door.text) {
-        textEl.textContent = door.text;
-        textEl.style.display = "block";
-      } else {
-        textEl.textContent = "";
-        textEl.style.display = "none";
-      }
-
-      const img = document.getElementById("door-img");
-      const imgLink = document.getElementById("door-img-link");
-      if (door.img) {
-        img.src = door.img;
-        img.alt = door.title;
-        img.style.display = "block";
-        imgLink.href = door.imgHref || door.extraHref || "#";
-        imgLink.style.display = "block";
-      } else {
-        img.style.display = "none";
-        imgLink.style.display = "none";
-      }
-
-      const linksContainer = document.getElementById("door-links");
-      linksContainer.innerHTML = "";
-
-      if (door.extraLabel && door.extraHref) {
-        const aExtra = document.createElement("a");
-        aExtra.href = door.extraHref;
-        aExtra.textContent = door.extraLabel;
-        aExtra.target = "_blank";
-        aExtra.rel = "noopener";
-        aExtra.classList.add("secondary");
-        linksContainer.appendChild(aExtra);
-      }
-
-      document.getElementById("door-backdrop").classList.add("show");
-    }
-
-    document.getElementById("submit-code").addEventListener("click", () => {
-      const entered = document.getElementById("code-input").value.trim();
-
-      if (codePurpose === "admin") {
-        if (entered === (state.adminCode || "Advent@26")) {
-          document.getElementById("code-backdrop").classList.remove("show");
-          window.location.href = "Admin04.html";
-        } else {
-          document.getElementById("code-error").textContent = "Der Admin-Code stimmt nicht.";
-        }
-        return;
-      }
-
-      if (entered === state.code) {
-        doorUnlockedInSession = true;
-        document.getElementById("code-backdrop").classList.remove("show");
-        if (pendingDoor) {
-          const d = pendingDoor;
-          pendingDoor = null;
-          executeDoorAction(d);
-        }
-      } else {
-        document.getElementById("code-error").textContent = "Der Schlüssel-Code stimmt nicht ganz.";
-      }
-    });
-
-    document.getElementById("code-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        document.getElementById("submit-code").click();
-      }
-    });
-
-    document.getElementById("close-code").addEventListener("click", () => {
-      document.getElementById("code-backdrop").classList.remove("show");
-    });
-
-    document.getElementById("close-door").addEventListener("click", () => {
-      document.getElementById("door-backdrop").classList.remove("show");
-    });
-
-    const stageBox = document.getElementById("stage-box");
-    const canvasEl = document.getElementById("canvas-transform");
-    const zoomReadout = document.getElementById("zoom-readout");
-    const loupeLens = document.getElementById("loupe-lens");
-
-    let scale = 1;
-    let panX = 0;
-    let panY = 0;
-    let loupeOn = false;
-    let forcePan = false;
-    let isDragging = false;
-    let didDragMove = false;
-    let startX = 0;
-    let startY = 0;
-
-    function applyTransform() {
-      canvasEl.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
-      zoomReadout.textContent = `${Math.round(scale * 100)}%`;
-    }
-
-    document.getElementById("zoom-in").addEventListener("click", () => {
-      scale = Math.min(3.5, Number((scale + 0.35).toFixed(2)));
-      applyTransform();
-    });
-
-    document.getElementById("zoom-out").addEventListener("click", () => {
-      scale = Math.max(1, Number((scale - 0.35).toFixed(2)));
-      if (scale === 1) {
-        panX = 0;
-        panY = 0;
-      }
-      applyTransform();
-    });
-
-    document.getElementById("zoom-reset").addEventListener("click", () => {
-      scale = 1;
-      panX = 0;
-      panY = 0;
-      applyTransform();
-    });
-
-    const loupeBtn = document.getElementById("toggle-loupe");
-    loupeBtn.addEventListener("click", () => {
-      loupeOn = !loupeOn;
-      loupeBtn.classList.toggle("active", loupeOn);
-      loupeBtn.textContent = loupeOn ? "Lupe: An" : "Lupe: Aus";
-      if (!loupeOn) loupeLens.style.display = "none";
-      updateLoupeImage();
-    });
-
-    const panBtn = document.getElementById("toggle-pan");
-    panBtn.addEventListener("click", () => {
-      forcePan = !forcePan;
-      panBtn.classList.toggle("active", forcePan);
-      panBtn.textContent = forcePan ? "Verschieben: An" : "Verschieben: Auto";
-    });
-
-    function updateLoupeImage() {
-      loupeLens.style.backgroundImage = `url("${wimmelImg.currentSrc || wimmelImg.src}")`;
-    }
-
-    function positionLoupe(clientX, clientY) {
-      if (!loupeOn) return;
-      const rect = wimmelImg.getBoundingClientRect();
-      const relX = clientX - rect.left;
-      const relY = clientY - rect.top;
-      if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) {
-        loupeLens.style.display = "none";
-        return;
-      }
-      const mag = 2.2;
-      const lensSize = 170;
-      loupeLens.style.display = "block";
-      loupeLens.style.left = `${clientX - lensSize / 2}px`;
-      loupeLens.style.top = `${clientY - lensSize / 2}px`;
-      loupeLens.style.backgroundSize = `${rect.width * mag}px ${rect.height * mag}px`;
-      const bgX = -(relX * mag - lensSize / 2);
-      const bgY = -(relY * mag - lensSize / 2);
-      loupeLens.style.backgroundPosition = `${bgX}px ${bgY}px`;
-    }
-
-    stageBox.addEventListener("pointerdown", (e) => {
-      didDragMove = false;
-      if (scale > 1 || forcePan) {
-        isDragging = true;
-        startX = e.clientX - panX;
-        startY = e.clientY - panY;
-      }
-      if (loupeOn) positionLoupe(e.clientX, e.clientY);
-    });
 
     window.addEventListener("pointermove", (e) => {
-      if (loupeOn) positionLoupe(e.clientX, e.clientY);
-      if (!isDragging) return;
-      const nextX = e.clientX - startX;
-      const nextY = e.clientY - startY;
-      if (Math.abs(nextX - panX) > 4 || Math.abs(nextY - panY) > 4) {
-        didDragMove = true;
+      if (draggingDay !== null) {
+        movePinToClientPoint(e.clientX, e.clientY);
       }
-      panX = nextX;
-      panY = nextY;
-      applyTransform();
     });
 
     window.addEventListener("pointerup", () => {
-      isDragging = false;
-      setTimeout(() => {
-        didDragMove = false;
-      }, 40);
+      draggingDay = null;
+      renderPins();
     });
 
-    (async () => {
-      state = await loadKalenderState();
-      applyTheme(state.theme);
-      applyUIVisibility();
-      renderHotspots();
-      updateLoupeImage();
-    })();
+    document.querySelectorAll("[data-nudge]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = doors.find((x) => x.day === selectedDay);
+        if (!d) return;
+        const [axis, deltaStr] = btn.getAttribute("data-nudge").split(":");
+        const delta = Number(deltaStr);
+        if (axis === "x") {
+          d.x = Number(Math.min(98.5, Math.max(1.5, d.x + delta)).toFixed(1));
+        } else {
+          d.y = Number(Math.min(98.5, Math.max(1.5, d.y + delta)).toFixed(1));
+        }
+        renderPins();
+        updateCoordReadout();
+      });
+    });
+
+    document.getElementById("setting-bg-img").addEventListener("change", (e) => {
+      const val = e.target.value.trim() || "Adventskalender-Wimmelbild.jpeg";
+      settings.backgroundImage = val;
+      editorImg.src = val;
+    });
+
+    document.getElementById("door-select").addEventListener("change", (e) => {
+      writeFormToDoor();
+      loadDoorForm(e.target.value);
+      renderPins();
+    });
+
+    ["door-mode", "door-date", "door-size", "door-title", "door-mp3", "door-text", "door-extra-label", "door-extra-href"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        writeFormToDoor();
+        renderPins();
+      });
+    });
+
+    document.getElementById("setting-show-numbers").addEventListener("change", (e) => {
+      settings.showNumbers = e.target.checked;
+      renderPins();
+    });
+
+    document.getElementById("setting-code-enabled").addEventListener("change", (e) => {
+      settings.codeEnabled = e.target.checked;
+    });
+
+    function collectPayload() {
+      writeFormToDoor();
+      settings.theme = document.getElementById("setting-theme").value;
+      settings.backgroundImage = document.getElementById("setting-bg-img").value.trim() || "Adventskalender-Wimmelbild.jpeg";
+      settings.code = document.getElementById("setting-door-code").value.trim();
+      settings.codeEnabled = document.getElementById("setting-code-enabled").checked;
+      settings.adminCode = document.getElementById("setting-admin-code").value.trim() || "Advent@26";
+      settings.showNumbers = document.getElementById("setting-show-numbers").checked;
+      return {
+        theme: settings.theme,
+        backgroundImage: settings.backgroundImage,
+        code: settings.code,
+        codeEnabled: settings.codeEnabled,
+        adminCode: settings.adminCode,
+        showNumbers: settings.showNumbers,
+        doors
+      };
+    }
+
+    document.getElementById("save-all").addEventListener("click", () => {
+      const payload = collectPayload();
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
+        theme: payload.theme,
+        backgroundImage: payload.backgroundImage,
+        code: payload.code,
+        codeEnabled: payload.codeEnabled,
+        adminCode: payload.adminCode,
+        showNumbers: payload.showNumbers
+      }));
+      localStorage.setItem(STORAGE_KEY_DOORS, JSON.stringify(payload.doors));
+      document.getElementById("save-note").textContent = "Gespeichert!";
+      setTimeout(() => { document.getElementById("save-note").textContent = ""; }, 2500);
+    });
+
+    document.getElementById("download-json").addEventListener("click", () => {
+      const payload = collectPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kalender-daten.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    init();
   </script>
 </body>
 </html>
