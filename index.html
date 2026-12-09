@@ -63,11 +63,6 @@
     }
 
     header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
       margin-bottom: 1rem;
     }
 
@@ -88,58 +83,14 @@
       font-size: 0.95rem;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.9rem;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0.6rem 0.85rem;
-      backdrop-filter: blur(6px);
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 9px;
-      padding: 0.45rem 0.8rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .zoom-readout {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 0 0.35rem;
-    }
-
-    /* Wimmelbild-Bühne */
+    /* Wimmelbild-Bühne ohne Abschneiden oben/unten */
     .stage-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 300px;
-      max-height: 74vh;
       overflow: hidden;
       border-radius: 20px;
       border: 2px solid var(--border);
-      background: #e2e8f0;
+      background: #e8f1f8;
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
       touch-action: none;
       user-select: none;
@@ -148,17 +99,21 @@
     .canvas-transform {
       position: relative;
       width: 100%;
-      height: 100%;
       transform-origin: 0 0;
       transition: transform 0.08s ease-out;
     }
 
     .wimmel-img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
       display: block;
       pointer-events: none;
+    }
+
+    #hotspots-layer {
+      position: absolute;
+      inset: 0;
     }
 
     /* Feiner Rauch / Leben im Bild */
@@ -224,13 +179,92 @@
       outline: none;
     }
 
-    /* Helles Licht beim Aufgehen */
+    /* Helles Licht & Bewegung beim Aufgehen */
     .hotspot.opening {
-      transform: translate(-50%, -50%) scale(1.22);
-      background: radial-gradient(circle, #ffffff 0%, var(--glow) 60%, rgba(255, 215, 0, 0.4) 100%);
+      animation: doorSwingGlow 1.1s ease-in-out;
+      background: radial-gradient(circle, #ffffff 0%, var(--glow) 60%, rgba(255, 215, 0, 0.45) 100%);
       box-shadow: 0 0 34px 12px var(--glow);
       border-color: #fff;
       z-index: 15;
+    }
+
+    @keyframes doorSwingGlow {
+      0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      25%  { transform: translate(-50%, -50%) scale(1.2) rotate(-7deg); }
+      55%  { transform: translate(-50%, -50%) scale(1.24) rotate(5deg); }
+      100% { transform: translate(-50%, -50%) scale(1.06) rotate(0deg); }
+    }
+
+    /* Untere Steuerleiste + kleines A ganz rechts */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.5rem 0.75rem;
+      backdrop-filter: blur(6px);
+      flex: 1;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .zoom-readout {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 0.25rem;
+    }
+
+    .admin-circle-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.75;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .admin-circle-btn:hover {
+      opacity: 1;
+      transform: scale(1.06);
     }
 
     /* Lupe am Desktop */
@@ -247,7 +281,7 @@
       background-repeat: no-repeat;
     }
 
-    /* Modals (Code-Eingabe & Türchen-Inhalt) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -301,18 +335,6 @@
       margin: 0.5rem 0 1rem;
     }
 
-    .audio-wrap {
-      margin: 0.9rem 0;
-      padding: 0.75rem;
-      border-radius: 12px;
-      background: var(--accent-soft);
-    }
-
-    .audio-wrap audio {
-      width: 100%;
-      margin-top: 0.4rem;
-    }
-
     .modal-links {
       display: flex;
       flex-direction: column;
@@ -358,17 +380,7 @@
         <h1>Schnee, Sonne &amp; Wimmel-Geschichten</h1>
         <p>Entdecke die 24 Türchen im Bild – jedes öffnet ab 0:00 Uhr seines Tages mit dem Schlüssel-Code.</p>
       </div>
-      <a href="Admin04.html" class="btn">Ad</a>
     </header>
-
-    <div class="toolbar" role="region" aria-label="Ansicht und Werkzeuge">
-      <button type="button" id="toggle-loupe" class="btn">Lupe: Aus</button>
-      <button type="button" id="toggle-pan" class="btn">Verschieben: Auto</button>
-      <button type="button" id="zoom-in" class="btn">Zoom +</button>
-      <button type="button" id="zoom-out" class="btn">Zoom -</button>
-      <button type="button" id="zoom-reset" class="btn">Ansicht reset</button>
-      <span id="zoom-readout" class="zoom-readout">100%</span>
-    </div>
 
     <div id="stage-box" class="stage-box">
       <div id="canvas-transform" class="canvas-transform">
@@ -385,24 +397,40 @@
       </div>
     </div>
 
+    <div class="bottom-bar">
+      <div class="toolbar" role="region" aria-label="Ansicht und Werkzeuge">
+        <button type="button" id="toggle-loupe" class="btn">Lupe: Aus</button>
+        <button type="button" id="toggle-pan" class="btn">Verschieben: Auto</button>
+        <button type="button" id="zoom-in" class="btn">Zoom +</button>
+        <button type="button" id="zoom-out" class="btn">Zoom -</button>
+        <button type="button" id="zoom-reset" class="btn">Ansicht reset</button>
+        <span id="zoom-readout" class="zoom-readout">100%</span>
+        <button type="button" id="stop-secret-audio" class="btn active" style="display: none;">Audio Stopp</button>
+      </div>
+      <button type="button" id="open-admin-gate" class="admin-circle-btn" aria-label="Admin-Bereich" title="Admin-Bereich">A</button>
+    </div>
+
     <div id="loupe-lens" class="loupe-lens" aria-hidden="true"></div>
   </div>
 
-  <!-- Code-Abfrage Modal -->
+  <!-- Geheimer Hintergrund-Audio-Player -->
+  <audio id="secret-audio-player" preload="none" style="display: none;"></audio>
+
+  <!-- Code-Abfrage Modal (Türchen & Admin) -->
   <div id="code-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <button type="button" id="close-code" class="close-btn" aria-label="Schließen">&times;</button>
-      <h2>Schlüssel-Code eingeben</h2>
-      <p id="code-prompt">Dieses Türchen ist freigeschaltet. Bitte gib den Schlüssel-Code ein, um es zu öffnen:</p>
+      <h2 id="code-heading">Schlüssel-Code eingeben</h2>
+      <p id="code-prompt">Bitte gib den Code ein:</p>
       <input type="text" id="code-input" class="code-input" placeholder="Code eingeben..." autocomplete="off" />
       <div id="code-error" class="error-msg"></div>
       <button type="button" id="submit-code" class="btn active" style="width: 100%; justify-content: center;">
-        Türchen aufschließen
+        Bestätigen
       </button>
     </div>
   </div>
 
-  <!-- Türchen-Inhalt Modal -->
+  <!-- Türchen-Inhalt Modal (für Text / Geschichte / Links) -->
   <div id="door-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <button type="button" id="close-door" class="close-btn" aria-label="Schließen">&times;</button>
@@ -412,11 +440,6 @@
       <a id="door-img-link" href="#" target="_blank" rel="noopener">
         <img id="door-img" class="door-thumb" src="" alt="" />
       </a>
-
-      <div id="door-audio-box" class="audio-wrap" style="display: none;">
-        <strong id="door-audio-label">Musik / MP3</strong>
-        <audio id="door-audio-player" controls preload="none"></audio>
-      </div>
 
       <div id="door-links" class="modal-links"></div>
     </div>
@@ -465,7 +488,7 @@
           mode: d % 3 === 0 ? "both" : d % 2 === 0 ? "music" : "text",
           title: `Türchen ${d}`,
           text: `Kleine Geschichte und Energiespar-Gedanke rund um Türchen ${d}.`,
-          mp3Href: `audio-${dd}.mp3`,
+          mp3Href: `audio/lied-${dd}.mp3`,
           mp3Label: "Musik / MP3 abspielen",
           img: `bild-${dd}.jpg`,
           imgHref: `geschichte-${dd}.html`,
@@ -483,6 +506,7 @@
       let state = {
         theme: "wimmel-winter",
         code: "ER@RM",
+        adminCode: "Advent@26",
         doors: buildDefaultDoors()
       };
 
@@ -492,6 +516,7 @@
           const json = await res.json();
           if (json.theme) state.theme = json.theme;
           if (json.code) state.code = json.code;
+          if (json.adminCode) state.adminCode = json.adminCode;
           if (Array.isArray(json.doors)) {
             state.doors = state.doors.map((def) => {
               const found = json.doors.find((x) => x.day === def.day);
@@ -507,6 +532,7 @@
           const parsed = JSON.parse(rawSettings);
           if (parsed.theme) state.theme = parsed.theme;
           if (parsed.code) state.code = parsed.code;
+          if (parsed.adminCode) state.adminCode = parsed.adminCode;
         }
         const rawDoors = localStorage.getItem(STORAGE_KEY_DOORS);
         if (rawDoors) {
@@ -528,10 +554,35 @@
     }
 
     let state = null;
-    let unlockedInSession = false;
+    let doorUnlockedInSession = false;
+    let codePurpose = null;
     let pendingDoor = null;
 
+    const secretAudio = document.getElementById("secret-audio-player");
+    const stopAudioBtn = document.getElementById("stop-secret-audio");
+
+    function playSecretAudio(mp3Url) {
+      if (!mp3Url) return;
+      secretAudio.src = mp3Url;
+      secretAudio.play().then(() => {
+        stopAudioBtn.style.display = "inline-flex";
+      }).catch(() => {
+        // Falls Browser- oder Dateipfad-Problem vorliegt, trotzdem kein Absturz
+      });
+    }
+
+    stopAudioBtn.addEventListener("click", () => {
+      secretAudio.pause();
+      secretAudio.currentTime = 0;
+      stopAudioBtn.style.display = "none";
+    });
+
+    secretAudio.addEventListener("ended", () => {
+      stopAudioBtn.style.display = "none";
+    });
+
     const wimmelImg = document.getElementById("wimmel-img");
+    wimmelImg.addEventListener("load", updateLoupeImage);
     wimmelImg.addEventListener("error", () => {
       if (!wimmelImg.src.endsWith(FALLBACK_IMG)) {
         wimmelImg.src = FALLBACK_IMG;
@@ -581,30 +632,66 @@
       });
     }
 
+    function openCodeModal(purpose, doorObj = null) {
+      codePurpose = purpose;
+      pendingDoor = doorObj;
+      document.getElementById("code-input").value = "";
+      document.getElementById("code-error").textContent = "";
+
+      if (purpose === "admin") {
+        document.getElementById("code-heading").textContent = "Admin-Zugangscode";
+        document.getElementById("code-prompt").textContent = "Bitte gib den Code für die Master-Seite ein:";
+      } else {
+        document.getElementById("code-heading").textContent = "Schlüssel-Code eingeben";
+        document.getElementById("code-prompt").textContent =
+          "Dieses Türchen ist freigeschaltet. Bitte gib den Schlüssel-Code ein:";
+      }
+
+      document.getElementById("code-backdrop").classList.add("show");
+      document.getElementById("code-input").focus();
+    }
+
+    function executeDoorAction(door) {
+      const showText = door.mode === "text" || door.mode === "both";
+      const showMusic = door.mode === "music" || door.mode === "both";
+
+      // Bei "Nur Musik": geheimer Hintergrund-Player direkt starten, Bild bleibt ungestört
+      if (showMusic && !showText && door.mp3Href) {
+        playSecretAudio(door.mp3Href);
+        return;
+      }
+
+      // Bei "Text + Musik": Musik im Hintergrund starten und Text/Links zeigen
+      if (showMusic && door.mp3Href) {
+        playSecretAudio(door.mp3Href);
+      }
+
+      if (showText) {
+        showDoorModal(door);
+      }
+    }
+
     function triggerDoorOpen(door, btnEl) {
       btnEl.classList.add("opening");
       setTimeout(() => {
         btnEl.classList.remove("opening");
-        if (unlockedInSession || !state.code) {
-          showDoorModal(door);
+        if (doorUnlockedInSession || !state.code) {
+          executeDoorAction(door);
         } else {
-          pendingDoor = door;
-          document.getElementById("code-input").value = "";
-          document.getElementById("code-error").textContent = "";
-          document.getElementById("code-backdrop").classList.add("show");
-          document.getElementById("code-input").focus();
+          openCodeModal("door", door);
         }
-      }, 420);
+      }, 450);
     }
+
+    document.getElementById("open-admin-gate").addEventListener("click", () => {
+      openCodeModal("admin", null);
+    });
 
     function showDoorModal(door) {
       document.getElementById("door-title").textContent = door.title;
 
-      const showText = door.mode === "text" || door.mode === "both";
-      const showMusic = door.mode === "music" || door.mode === "both";
-
       const textEl = document.getElementById("door-text");
-      if (showText && door.text) {
+      if (door.text) {
         textEl.textContent = door.text;
         textEl.style.display = "block";
       } else {
@@ -618,37 +705,15 @@
         img.src = door.img;
         img.alt = door.title;
         img.style.display = "block";
-        imgLink.href = door.imgHref || door.mp3Href || "#";
+        imgLink.href = door.imgHref || door.extraHref || "#";
         imgLink.style.display = "block";
       } else {
         img.style.display = "none";
         imgLink.style.display = "none";
       }
 
-      const audioBox = document.getElementById("door-audio-box");
-      const audioPlayer = document.getElementById("door-audio-player");
-      const audioLabel = document.getElementById("door-audio-label");
-      if (showMusic && door.mp3Href) {
-        audioLabel.textContent = door.mp3Label || "Musik / MP3";
-        audioPlayer.src = door.mp3Href;
-        audioBox.style.display = "block";
-      } else {
-        audioPlayer.pause();
-        audioPlayer.removeAttribute("src");
-        audioBox.style.display = "none";
-      }
-
       const linksContainer = document.getElementById("door-links");
       linksContainer.innerHTML = "";
-
-      if (showMusic && door.mp3Href) {
-        const aMp3 = document.createElement("a");
-        aMp3.href = door.mp3Href;
-        aMp3.textContent = door.mp3Label || "MP3 / Musik öffnen";
-        aMp3.target = "_blank";
-        aMp3.rel = "noopener";
-        linksContainer.appendChild(aMp3);
-      }
 
       if (door.extraLabel && door.extraHref) {
         const aExtra = document.createElement("a");
@@ -665,13 +730,24 @@
 
     document.getElementById("submit-code").addEventListener("click", () => {
       const entered = document.getElementById("code-input").value.trim();
+
+      if (codePurpose === "admin") {
+        if (entered === (state.adminCode || "Advent@26")) {
+          document.getElementById("code-backdrop").classList.remove("show");
+          window.location.href = "Admin04.html";
+        } else {
+          document.getElementById("code-error").textContent = "Der Admin-Code stimmt nicht.";
+        }
+        return;
+      }
+
       if (entered === state.code) {
-        unlockedInSession = true;
+        doorUnlockedInSession = true;
         document.getElementById("code-backdrop").classList.remove("show");
         if (pendingDoor) {
           const d = pendingDoor;
           pendingDoor = null;
-          showDoorModal(d);
+          executeDoorAction(d);
         }
       } else {
         document.getElementById("code-error").textContent = "Der Schlüssel-Code stimmt nicht ganz.";
@@ -690,7 +766,6 @@
     });
 
     document.getElementById("close-door").addEventListener("click", () => {
-      document.getElementById("door-audio-player").pause();
       document.getElementById("door-backdrop").classList.remove("show");
     });
 
@@ -757,7 +832,7 @@
 
     function positionLoupe(clientX, clientY) {
       if (!loupeOn) return;
-      const rect = stageBox.getBoundingClientRect();
+      const rect = wimmelImg.getBoundingClientRect();
       const relX = clientX - rect.left;
       const relY = clientY - rect.top;
       if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) {
