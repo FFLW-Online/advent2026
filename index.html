@@ -140,6 +140,7 @@
 
     .hotspot {
       position: absolute;
+      touch-action: manipulation;
       transform: translate(-50%, -50%);
       width: clamp(18px, 2.4vw, 32px);
       height: clamp(18px, 2.4vw, 32px);
@@ -388,6 +389,7 @@
     }
 
     .btn {
+      touch-action: manipulation;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--ink);
@@ -580,8 +582,13 @@
           if (typeof json.testModeAllDoors === "boolean") state.adminUnlockAll = json.testModeAllDoors;
           if (Array.isArray(json.doors)) {
             state.doors = state.doors.map((def) => {
-              const found = json.doors.find((x) => x.day === def.day);
-              return found ? { ...def, ...found } : def;
+              const found = json.doors.find((x) => Number(x.day) === Number(def.day));
+              if (!found) return def;
+              const merged = { ...def, ...found };
+              if (!merged.date || typeof merged.date !== "string" || !merged.date.trim()) {
+                merged.date = def.date;
+              }
+              return merged;
             });
           }
         }
@@ -606,8 +613,13 @@
         if (rawDoors) {
           const parsedDoors = JSON.parse(rawDoors);
           state.doors = state.doors.map((def) => {
-            const found = parsedDoors.find((x) => x.day === def.day);
-            return found ? { ...def, ...found } : def;
+            const found = parsedDoors.find((x) => Number(x.day) === Number(def.day));
+            if (!found) return def;
+            const merged = { ...def, ...found };
+            if (!merged.date || typeof merged.date !== "string" || !merged.date.trim()) {
+              merged.date = def.date;
+            }
+            return merged;
           });
         }
       } catch {}
@@ -654,8 +666,10 @@
     }
 
     function isDoorCodeSatisfied() {
-      if (!state || !state.codeEnabled || !state.code) return true;
-      return codeUnlockedInSession;
+      if (!state) return true;
+      if (state.codeEnabled !== true) return true;
+      if (!state.code || !String(state.code).trim()) return true;
+      return codeUnlockedInSession === true;
     }
 
     function updateExpandedStageLayout() {
@@ -664,7 +678,8 @@
     }
 
     function applyCodeBarState() {
-      if (!state.codeEnabled || !state.code || codeUnlockedInSession) {
+      const codeRequired = Boolean(state && state.codeEnabled === true && state.code && String(state.code).trim());
+      if (!codeRequired || codeUnlockedInSession) {
         codeInlineBox.style.display = "none";
         codeInlineBox.classList.remove("attention");
         bottomCodeHint.classList.remove("visible");
@@ -676,7 +691,8 @@
     }
 
     function promptCodeAttention() {
-      if (!state.codeEnabled || !state.code || codeUnlockedInSession) return;
+      const codeRequired = Boolean(state && state.codeEnabled === true && state.code && String(state.code).trim());
+      if (!codeRequired || codeUnlockedInSession) return;
       codeInlineBox.style.display = "inline-flex";
       codeInlineBox.classList.add("attention");
       bottomCodeHint.classList.add("visible");

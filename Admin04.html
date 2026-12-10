@@ -548,7 +548,14 @@
     });
 
     document.getElementById("setting-code-enabled").addEventListener("change", (e) => {
-      settings.codeEnabled = e.target.checked;
+      settings.codeEnabled = Boolean(e.target.checked);
+      const payload = collectPayload();
+      persistPayload(
+        payload,
+        settings.codeEnabled
+          ? "Türchen-Code AN – gespeichert!"
+          : "Türchen-Code AUS (kein Code nötig) – gespeichert!"
+      );
     });
 
     document.getElementById("setting-admin-unlock-all").addEventListener("change", (e) => {
