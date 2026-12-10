@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Schnee, Sonne &amp; Wimmel-Geschichten – Adventskalender</title>
+  <title>Adventskalender</title>
   <style>
     :root {
       --bg-top: #dcebf7;
@@ -12,10 +12,10 @@
       --ink: #162536;
       --muted: #526377;
       --accent: #1d6f5f;
-      --accent-soft: #e6f4f1;
-      --glow: rgba(255, 232, 125, 0.96);
+      --glow: rgba(255, 226, 95, 0.72);
       --border: #cbd5e1;
       --smoke-opacity: 0.55;
+      --container-max: 1120px;
     }
 
     body.theme-abend-lichter {
@@ -25,8 +25,7 @@
       --ink: #102a43;
       --muted: #486581;
       --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --glow: rgba(255, 224, 102, 0.98);
+      --glow: rgba(255, 224, 102, 0.78);
       --border: #9fb3c8;
       --smoke-opacity: 0.72;
     }
@@ -38,8 +37,7 @@
       --ink: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --glow: rgba(254, 240, 138, 0.95);
+      --glow: rgba(254, 240, 138, 0.75);
       --border: #bae6fd;
       --smoke-opacity: 0.45;
     }
@@ -55,18 +53,27 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: var(--container-max);
       margin: 0 auto;
       padding: 1.5rem 1rem 2.5rem;
+      transition: max-width 0.35s ease;
+    }
+
+    body.code-verified .container {
+      max-width: 1360px;
     }
 
     header {
       margin-bottom: 1rem;
     }
 
+    header.empty-header {
+      margin-bottom: 0;
+    }
+
     header h1 {
       margin: 0;
-      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+      font-size: clamp(1.35rem, 3vw, 2.1rem);
       color: var(--ink);
     }
 
@@ -78,7 +85,7 @@
     header p {
       margin: 0.25rem 0 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: clamp(0.85rem, 1.5vw, 0.98rem);
     }
 
     .stage-box {
@@ -134,101 +141,98 @@
     .hotspot {
       position: absolute;
       transform: translate(-50%, -50%);
-      border-radius: 12px;
-      border: 2px dashed rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      width: clamp(18px, 2.4vw, 32px);
+      height: clamp(18px, 2.4vw, 32px);
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #111111;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: clamp(0.58rem, 1.05vw, 0.88rem);
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
     }
 
     .hotspot.no-label {
       color: transparent;
-      text-shadow: none;
     }
 
     .hotspot.locked {
+      opacity: 0.55;
       border-style: dotted;
-      background: rgba(15, 23, 42, 0.12);
-      opacity: 0.72;
     }
 
     .hotspot.unlocked:hover,
     .hotspot.unlocked:focus-visible {
-      transform: translate(-50%, -50%) scale(1.1) rotate(-1.5deg);
-      background: rgba(255, 248, 200, 0.35);
-      box-shadow: 0 0 18px var(--glow);
-      border-color: #fff;
+      transform: translate(-50%, -50%) scale(1.16);
+      background: rgba(255, 232, 110, 0.42);
+      box-shadow: 0 0 12px var(--glow);
+      border-color: rgba(217, 155, 0, 0.7);
       outline: none;
     }
 
-    /* Dauerhaft markiert / leicht angehoben & gekippt mit warmem Lichterrahmen */
     .hotspot.opened {
-      transform: translate(-50%, -54%) rotate(-3deg);
-      border: 2px solid rgba(255, 226, 115, 0.95);
-      background: radial-gradient(circle, rgba(255, 248, 195, 0.45) 0%, rgba(255, 196, 64, 0.26) 70%, rgba(255, 175, 35, 0.12) 100%);
-      box-shadow: 0 0 16px 4px rgba(255, 210, 85, 0.78), inset 0 0 10px rgba(255, 252, 220, 0.8);
+      transform: translate(-50%, -58%) rotate(-4deg);
+      border: 1.5px solid rgba(235, 175, 15, 0.85);
+      background: radial-gradient(circle, rgba(255, 245, 165, 0.62) 0%, rgba(255, 212, 65, 0.34) 75%, rgba(255, 195, 30, 0.14) 100%);
+      box-shadow: 0 0 14px 3px rgba(255, 212, 70, 0.65);
       opacity: 1;
     }
 
     .hotspot.opened:hover,
     .hotspot.opened:focus-visible {
-      transform: translate(-50%, -56%) scale(1.08) rotate(-1deg);
-      box-shadow: 0 0 22px 6px rgba(255, 220, 105, 0.95);
+      transform: translate(-50%, -62%) rotate(-2deg) scale(1.12);
+      background: radial-gradient(circle, rgba(255, 248, 185, 0.75) 0%, rgba(255, 218, 75, 0.44) 75%, rgba(255, 195, 30, 0.18) 100%);
+      box-shadow: 0 0 18px 4px rgba(255, 216, 80, 0.82);
     }
 
     .hotspot.opening {
-      animation: doorSwingGlow 1.1s ease-in-out;
-      background: radial-gradient(circle, #ffffff 0%, var(--glow) 60%, rgba(255, 215, 0, 0.45) 100%);
-      box-shadow: 0 0 34px 12px var(--glow);
-      border-color: #fff;
+      animation: knobGlow 0.9s ease-out;
+      background: radial-gradient(circle, rgba(255, 252, 210, 0.9) 0%, rgba(255, 218, 70, 0.55) 70%, rgba(255, 200, 40, 0.2) 100%);
+      box-shadow: 0 0 22px 6px var(--glow);
+      border-color: rgba(230, 165, 10, 0.95);
       z-index: 15;
     }
 
-    @keyframes doorSwingGlow {
+    @keyframes knobGlow {
       0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-      25%  { transform: translate(-50%, -50%) scale(1.2) rotate(-7deg); }
-      55%  { transform: translate(-50%, -50%) scale(1.24) rotate(5deg); }
-      100% { transform: translate(-50%, -54%) scale(1.04) rotate(-3deg); }
+      40%  { transform: translate(-50%, -58%) scale(1.25) rotate(-7deg); }
+      100% { transform: translate(-50%, -58%) scale(1.04) rotate(-4deg); }
     }
 
-    /* Dezent wie eine Signatur unten rechts im Bild */
     .signature-admin-btn {
       position: absolute;
       right: 10px;
       bottom: 8px;
       z-index: 20;
-      width: 20px;
-      height: 20px;
+      width: clamp(16px, 1.8vw, 22px);
+      height: clamp(16px, 1.8vw, 22px);
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.28);
-      color: rgba(255, 255, 255, 0.75);
-      font-size: 0.68rem;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      background: rgba(255, 255, 255, 0.35);
+      color: rgba(15, 23, 42, 0.72);
+      font-size: clamp(0.55rem, 0.9vw, 0.72rem);
       font-weight: 800;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      opacity: 0.5;
+      opacity: 0.45;
       transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
 
     .signature-admin-btn:hover {
       opacity: 0.95;
-      background: rgba(15, 23, 42, 0.7);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.85);
+      color: #0f172a;
       transform: scale(1.1);
     }
 
-    /* Kleiner Code-Bereich ganz unten links unter dem Bild */
     .footer-code-bar {
       margin-top: 0.65rem;
       display: flex;
@@ -237,6 +241,7 @@
       gap: 0.75rem;
       font-size: 0.78rem;
       color: var(--muted);
+      transition: margin-top 0.25s ease;
     }
 
     .footer-code-bar.hidden {
@@ -245,9 +250,29 @@
 
     .code-inline-box {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.4rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .code-inline-box.attention {
+      border-color: #dc2626;
+      background-color: rgba(220, 38, 38, 0.12);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .code-inline-box label {
       font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .code-inline-box.attention label {
+      color: #b91c1c;
+      font-weight: 700;
     }
 
     .code-inline-box input {
@@ -256,18 +281,23 @@
       font-size: 0.78rem;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink);
     }
 
-    .code-check-ok {
-      color: #15803d;
-      font-weight: 800;
-      font-size: 0.9rem;
+    .code-inline-box.attention input {
+      border-color: #dc2626;
+      background: #fff5f5;
+    }
+
+    .code-hint-inline {
+      font-size: 0.76rem;
+      color: #b91c1c;
+      font-weight: 700;
       display: none;
     }
 
-    .code-check-ok.visible {
+    .code-hint-inline.visible {
       display: inline;
     }
 
@@ -283,7 +313,6 @@
       display: none;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -397,11 +426,9 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <h1>Schnee, Sonne &amp; Wimmel-Geschichten</h1>
-        <p>Entdecke die 24 Türchen im Bild – jedes öffnet ab 0:00 Uhr seines Tages mit dem Schlüssel-Code.</p>
-      </div>
+    <header id="page-header">
+      <h1 id="page-title"></h1>
+      <p id="page-subtitle"></p>
     </header>
 
     <div id="stage-box" class="stage-box">
@@ -431,16 +458,14 @@
       <div id="code-inline-box" class="code-inline-box">
         <label for="bottom-code-input">Bitte Code eingeben:</label>
         <input type="text" id="bottom-code-input" placeholder="" autocomplete="off" />
-        <span id="bottom-code-check" class="code-check-ok" aria-label="Code bestätigt">&#10003;</span>
+        <span id="bottom-code-hint" class="code-hint-inline">Bitte unten einmalig den Code eingeben</span>
       </div>
       <button type="button" id="stop-secret-audio" class="stop-audio-mini">Audio Stopp</button>
     </div>
   </div>
 
-  <!-- Geheimer Hintergrund-Audio-Player -->
   <audio id="secret-audio-player" preload="none" style="display: none;"></audio>
 
-  <!-- Admin-Code Modal -->
   <div id="code-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <button type="button" id="close-code" class="close-btn" aria-label="Schließen">&times;</button>
@@ -454,7 +479,6 @@
     </div>
   </div>
 
-  <!-- Türchen-Inhalt Modal (für Text / Geschichte / Links) -->
   <div id="door-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <button type="button" id="close-door" class="close-btn" aria-label="Schließen">&times;</button>
@@ -476,37 +500,37 @@
     const FALLBACK_IMG = "wimmelbild.jpg";
 
     const DEFAULT_POSITIONS = {
-      1:  { x: 11.5, y: 81.5, size: 6.5 },
-      2:  { x: 28.0, y: 86.5, size: 6.0 },
-      3:  { x: 38.5, y: 61.5, size: 6.0 },
-      4:  { x: 43.0, y: 83.0, size: 6.5 },
-      5:  { x: 47.5, y: 69.5, size: 5.5 },
-      6:  { x: 35.5, y: 34.5, size: 5.5 },
-      7:  { x: 54.0, y: 53.5, size: 5.5 },
-      8:  { x: 39.5, y: 40.5, size: 6.5 },
-      9:  { x: 61.5, y: 48.0, size: 5.5 },
-      10: { x: 65.5, y: 65.0, size: 5.5 },
-      11: { x: 73.5, y: 54.5, size: 6.0 },
-      12: { x: 52.0, y: 65.5, size: 5.5 },
-      13: { x: 23.0, y: 54.0, size: 5.5 },
-      14: { x: 16.5, y: 48.5, size: 6.0 },
-      15: { x: 58.0, y: 74.0, size: 5.5 },
-      16: { x: 51.5, y: 88.0, size: 6.5 },
-      17: { x: 68.0, y: 79.5, size: 6.5 },
-      18: { x: 84.0, y: 49.5, size: 6.0 },
-      19: { x: 85.0, y: 62.5, size: 6.5 },
-      20: { x: 89.5, y: 79.5, size: 6.5 },
-      21: { x: 75.5, y: 31.0, size: 5.5 },
-      22: { x: 14.5, y: 34.5, size: 6.0 },
-      23: { x: 56.5, y: 33.5, size: 5.5 },
-      24: { x: 51.5, y: 27.5, size: 7.0 }
+      1:  { x: 11.5, y: 81.5 },
+      2:  { x: 28.0, y: 86.5 },
+      3:  { x: 38.5, y: 61.5 },
+      4:  { x: 43.0, y: 83.0 },
+      5:  { x: 47.5, y: 69.5 },
+      6:  { x: 35.5, y: 34.5 },
+      7:  { x: 54.0, y: 53.5 },
+      8:  { x: 39.5, y: 40.5 },
+      9:  { x: 61.5, y: 48.0 },
+      10: { x: 65.5, y: 65.0 },
+      11: { x: 73.5, y: 54.5 },
+      12: { x: 52.0, y: 65.5 },
+      13: { x: 23.0, y: 54.0 },
+      14: { x: 16.5, y: 48.5 },
+      15: { x: 58.0, y: 74.0 },
+      16: { x: 51.5, y: 88.0 },
+      17: { x: 68.0, y: 79.5 },
+      18: { x: 84.0, y: 49.5 },
+      19: { x: 85.0, y: 62.5 },
+      20: { x: 89.5, y: 79.5 },
+      21: { x: 75.5, y: 31.0 },
+      22: { x: 14.5, y: 34.5 },
+      23: { x: 56.5, y: 33.5 },
+      24: { x: 51.5, y: 27.5 }
     };
 
     function buildDefaultDoors() {
       const list = [];
       for (let d = 1; d <= 24; d++) {
         const dd = String(d).padStart(2, "0");
-        const pos = DEFAULT_POSITIONS[d] || { x: 50, y: 50, size: 6 };
+        const pos = DEFAULT_POSITIONS[d] || { x: 50, y: 50 };
         list.push({
           day: d,
           date: `2026-12-${dd}`,
@@ -520,8 +544,7 @@
           extraLabel: d % 3 === 0 ? "Zur Geschichte" : "",
           extraHref: d % 3 === 0 ? `geschichte-${dd}.html` : "",
           x: pos.x,
-          y: pos.y,
-          size: pos.size
+          y: pos.y
         });
       }
       return list;
@@ -546,7 +569,10 @@
 
     async function loadKalenderState() {
       let state = {
+        pageTitle: "",
+        pageSubtitle: "",
         theme: "wimmel-winter",
+        backgroundImage: "Adventskalender-Wimmelbild.jpeg",
         code: "earm",
         codeEnabled: true,
         adminCode: "Advent@26",
@@ -558,7 +584,10 @@
         const res = await fetch("./kalender-daten.json", { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
+          if (typeof json.pageTitle === "string") state.pageTitle = json.pageTitle;
+          if (typeof json.pageSubtitle === "string") state.pageSubtitle = json.pageSubtitle;
           if (json.theme) state.theme = json.theme;
+          if (json.backgroundImage) state.backgroundImage = json.backgroundImage;
           if (typeof json.code === "string") state.code = json.code;
           if (typeof json.codeEnabled === "boolean") state.codeEnabled = json.codeEnabled;
           if (json.adminCode) state.adminCode = json.adminCode;
@@ -576,7 +605,10 @@
         const rawSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
         if (rawSettings) {
           const parsed = JSON.parse(rawSettings);
+          if (typeof parsed.pageTitle === "string") state.pageTitle = parsed.pageTitle;
+          if (typeof parsed.pageSubtitle === "string") state.pageSubtitle = parsed.pageSubtitle;
           if (parsed.theme) state.theme = parsed.theme;
+          if (parsed.backgroundImage) state.backgroundImage = parsed.backgroundImage;
           if (typeof parsed.code === "string") state.code = parsed.code;
           if (typeof parsed.codeEnabled === "boolean") state.codeEnabled = parsed.codeEnabled;
           if (parsed.adminCode) state.adminCode = parsed.adminCode;
@@ -608,27 +640,56 @@
     const secretAudio = document.getElementById("secret-audio-player");
     const stopAudioBtn = document.getElementById("stop-secret-audio");
     const bottomCodeInput = document.getElementById("bottom-code-input");
-    const bottomCodeCheck = document.getElementById("bottom-code-check");
+    const bottomCodeHint = document.getElementById("bottom-code-hint");
     const codeInlineBox = document.getElementById("code-inline-box");
+    const wimmelImg = document.getElementById("wimmel-img");
+
+    function applyHeaderContent() {
+      const titleText = (state.pageTitle || "").trim();
+      const subtitleText = (state.pageSubtitle || "").trim();
+      const h1 = document.getElementById("page-title");
+      const p = document.getElementById("page-subtitle");
+      const header = document.getElementById("page-header");
+
+      h1.textContent = titleText;
+      h1.style.display = titleText ? "block" : "none";
+
+      p.textContent = subtitleText;
+      p.style.display = subtitleText ? "block" : "none";
+
+      header.classList.toggle("empty-header", !titleText && !subtitleText);
+      document.title = titleText || "Adventskalender";
+    }
 
     function isDoorCodeSatisfied() {
       if (!state || !state.codeEnabled || !state.code) return true;
       return codeUnlockedInSession;
     }
 
+    function updateExpandedStageLayout() {
+      const expanded = codeUnlockedInSession || !state.codeEnabled || !state.code;
+      document.body.classList.toggle("code-verified", expanded);
+    }
+
     function applyCodeBarState() {
-      if (!state.codeEnabled || !state.code) {
+      if (!state.codeEnabled || !state.code || codeUnlockedInSession) {
         codeInlineBox.style.display = "none";
+        codeInlineBox.classList.remove("attention");
+        bottomCodeHint.classList.remove("visible");
+        updateExpandedStageLayout();
         return;
       }
       codeInlineBox.style.display = "inline-flex";
-      if (codeUnlockedInSession) {
-        bottomCodeCheck.classList.add("visible");
-        bottomCodeInput.disabled = true;
-      } else {
-        bottomCodeCheck.classList.remove("visible");
-        bottomCodeInput.disabled = false;
-      }
+      updateExpandedStageLayout();
+    }
+
+    function promptCodeAttention() {
+      if (!state.codeEnabled || !state.code || codeUnlockedInSession) return;
+      codeInlineBox.style.display = "inline-flex";
+      codeInlineBox.classList.add("attention");
+      bottomCodeHint.classList.add("visible");
+      codeInlineBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      bottomCodeInput.focus();
     }
 
     function checkBottomCodeValue() {
@@ -666,7 +727,6 @@
       stopAudioBtn.style.display = "none";
     });
 
-    const wimmelImg = document.getElementById("wimmel-img");
     wimmelImg.addEventListener("error", () => {
       if (!wimmelImg.src.endsWith(FALLBACK_IMG)) {
         wimmelImg.src = FALLBACK_IMG;
@@ -695,8 +755,6 @@
         ].filter(Boolean).join(" ");
         btn.style.left = `${door.x}%`;
         btn.style.top = `${door.y}%`;
-        btn.style.width = `${door.size}%`;
-        btn.style.height = `${door.size * 1.15}%`;
         btn.textContent = door.day;
 
         const dateLabel = new Date(`${door.date}T00:00:00`).toLocaleDateString("de-DE", {
@@ -704,18 +762,16 @@
           month: "2-digit"
         });
         btn.title = openNow
-          ? `Türchen ${door.day} öffnen`
-          : `Türchen ${door.day} öffnet am ${dateLabel} ab 0:00 Uhr`;
+          ? `Türchen ${door.day}`
+          : `Türchen ${door.day} (ab ${dateLabel})`;
 
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           if (!openNow) {
-            alert(`Türchen ${door.day} ist noch geschlossen und öffnet am ${dateLabel} ab 0:00 Uhr.`);
             return;
           }
           if (!isDoorCodeSatisfied()) {
-            bottomCodeInput.focus();
-            alert(`Bitte gib zuerst unten links den Code (${state.code}) ein.`);
+            promptCodeAttention();
             return;
           }
           triggerDoorOpen(door, btn);
@@ -830,7 +886,11 @@
 
     (async () => {
       state = await loadKalenderState();
+      if (state.backgroundImage) {
+        wimmelImg.src = state.backgroundImage;
+      }
       applyTheme(state.theme);
+      applyHeaderContent();
       applyCodeBarState();
       renderHotspots();
     })();

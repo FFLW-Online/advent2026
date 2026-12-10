@@ -116,26 +116,30 @@
     .drag-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      border-radius: 10px;
-      border: 2px solid #fff;
-      background: rgba(29, 111, 95, 0.85);
-      color: #fff;
+      width: clamp(18px, 2.4vw, 32px);
+      height: clamp(18px, 2.4vw, 32px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(15, 23, 42, 0.35);
+      background: rgba(255, 232, 110, 0.52);
+      color: #111111;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: clamp(0.58rem, 1.05vw, 0.88rem);
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
       touch-action: none;
     }
     .drag-pin.dragging {
       cursor: grabbing;
       z-index: 20;
-      transform: translate(-50%, -50%) scale(1.08);
+      transform: translate(-50%, -50%) scale(1.15);
     }
     .drag-pin.active-door {
-      background: #d97706;
+      background: rgba(255, 200, 35, 0.85);
+      border-color: #b45309;
       z-index: 12;
     }
     .drag-pin.no-label {
@@ -171,7 +175,18 @@
     </div>
 
     <div class="card">
-      <h2>Allgemeine Einstellungen &amp; Codes</h2>
+      <h2>Überschrift, Unterzeile &amp; Codes</h2>
+      <div class="grid-2" style="margin-bottom: 0.9rem;">
+        <div>
+          <label for="setting-page-title">Hauptüberschrift (leer = keine Überschrift)</label>
+          <input type="text" id="setting-page-title" placeholder="" />
+        </div>
+        <div>
+          <label for="setting-page-subtitle">Unterzeile unter der Hauptüberschrift (leer = nichts)</label>
+          <input type="text" id="setting-page-subtitle" placeholder="" />
+        </div>
+      </div>
+
       <div class="grid-3">
         <div>
           <label for="setting-theme">Stimmung / Theme</label>
@@ -197,14 +212,14 @@
 
       <div class="checkbox-row">
         <label><input type="checkbox" id="setting-code-enabled" /> Türchen-Code unten links aktiv</label>
-        <label><input type="checkbox" id="setting-show-numbers" /> Nummern auf dem Wimmelbild anzeigen</label>
+        <label><input type="checkbox" id="setting-show-numbers" /> Zahlen in den Kreisen anzeigen</label>
       </div>
     </div>
 
     <div class="card">
-      <h2>Türchen mit der Maus verschieben</h2>
+      <h2>Türknopf-Kreise mit der Maus verschieben</h2>
       <p style="margin: 0.25rem 0 0.5rem; color: #475569; font-size: 0.9rem;">
-        Ziehe ein Türchen direkt auf die schwarze Zahl im Bild – oder nutze unten die Feinschieber.
+        Ziehe einen Kreis direkt auf die passende Stelle im Bild – oder nutze unten die Feinschieber.
       </p>
       <div id="editor-stage" class="stage-editor">
         <img id="editor-img" src="Adventskalender-Wimmelbild.jpeg" alt="Wimmelbild Editor" />
@@ -239,19 +254,19 @@
           <input type="date" id="door-date" />
         </div>
         <div>
-          <label for="door-size">Feldgröße (%)</label>
-          <input type="number" id="door-size" min="2" max="18" step="0.5" />
+          <label for="door-title">Titel</label>
+          <input type="text" id="door-title" />
         </div>
       </div>
 
       <div class="grid-2" style="margin-bottom: 1rem;">
         <div>
-          <label for="door-title">Titel</label>
-          <input type="text" id="door-title" />
-        </div>
-        <div>
           <label for="door-mp3">MP3-Pfad (z. B. audio/lied-01.mp3)</label>
           <input type="text" id="door-mp3" />
+        </div>
+        <div>
+          <label for="door-extra-label">Zusatz-Button Text</label>
+          <input type="text" id="door-extra-label" />
         </div>
       </div>
 
@@ -260,15 +275,9 @@
         <textarea id="door-text"></textarea>
       </div>
 
-      <div class="grid-2">
-        <div>
-          <label for="door-extra-label">Zusatz-Button Text</label>
-          <input type="text" id="door-extra-label" />
-        </div>
-        <div>
-          <label for="door-extra-href">Zusatz-Button Link</label>
-          <input type="text" id="door-extra-href" />
-        </div>
+      <div>
+        <label for="door-extra-href">Zusatz-Button Link</label>
+        <input type="text" id="door-extra-href" />
       </div>
     </div>
   </div>
@@ -278,37 +287,37 @@
     const STORAGE_KEY_SETTINGS = "wimmel_adventskalender_settings_v1";
 
     const DEFAULT_POSITIONS = {
-      1:  { x: 11.5, y: 81.5, size: 6.5 },
-      2:  { x: 28.0, y: 86.5, size: 6.0 },
-      3:  { x: 38.5, y: 61.5, size: 6.0 },
-      4:  { x: 43.0, y: 83.0, size: 6.5 },
-      5:  { x: 47.5, y: 69.5, size: 5.5 },
-      6:  { x: 35.5, y: 34.5, size: 5.5 },
-      7:  { x: 54.0, y: 53.5, size: 5.5 },
-      8:  { x: 39.5, y: 40.5, size: 6.5 },
-      9:  { x: 61.5, y: 48.0, size: 5.5 },
-      10: { x: 65.5, y: 65.0, size: 5.5 },
-      11: { x: 73.5, y: 54.5, size: 6.0 },
-      12: { x: 52.0, y: 65.5, size: 5.5 },
-      13: { x: 23.0, y: 54.0, size: 5.5 },
-      14: { x: 16.5, y: 48.5, size: 6.0 },
-      15: { x: 58.0, y: 74.0, size: 5.5 },
-      16: { x: 51.5, y: 88.0, size: 6.5 },
-      17: { x: 68.0, y: 79.5, size: 6.5 },
-      18: { x: 84.0, y: 49.5, size: 6.0 },
-      19: { x: 85.0, y: 62.5, size: 6.5 },
-      20: { x: 89.5, y: 79.5, size: 6.5 },
-      21: { x: 75.5, y: 31.0, size: 5.5 },
-      22: { x: 14.5, y: 34.5, size: 6.0 },
-      23: { x: 56.5, y: 33.5, size: 5.5 },
-      24: { x: 51.5, y: 27.5, size: 7.0 }
+      1:  { x: 11.5, y: 81.5 },
+      2:  { x: 28.0, y: 86.5 },
+      3:  { x: 38.5, y: 61.5 },
+      4:  { x: 43.0, y: 83.0 },
+      5:  { x: 47.5, y: 69.5 },
+      6:  { x: 35.5, y: 34.5 },
+      7:  { x: 54.0, y: 53.5 },
+      8:  { x: 39.5, y: 40.5 },
+      9:  { x: 61.5, y: 48.0 },
+      10: { x: 65.5, y: 65.0 },
+      11: { x: 73.5, y: 54.5 },
+      12: { x: 52.0, y: 65.5 },
+      13: { x: 23.0, y: 54.0 },
+      14: { x: 16.5, y: 48.5 },
+      15: { x: 58.0, y: 74.0 },
+      16: { x: 51.5, y: 88.0 },
+      17: { x: 68.0, y: 79.5 },
+      18: { x: 84.0, y: 49.5 },
+      19: { x: 85.0, y: 62.5 },
+      20: { x: 89.5, y: 79.5 },
+      21: { x: 75.5, y: 31.0 },
+      22: { x: 14.5, y: 34.5 },
+      23: { x: 56.5, y: 33.5 },
+      24: { x: 51.5, y: 27.5 }
     };
 
     function buildDefaultDoors() {
       const list = [];
       for (let d = 1; d <= 24; d++) {
         const dd = String(d).padStart(2, "0");
-        const pos = DEFAULT_POSITIONS[d] || { x: 50, y: 50, size: 6 };
+        const pos = DEFAULT_POSITIONS[d] || { x: 50, y: 50 };
         list.push({
           day: d,
           date: `2026-12-${dd}`,
@@ -322,14 +331,15 @@
           extraLabel: d % 3 === 0 ? "Zur Geschichte" : "",
           extraHref: d % 3 === 0 ? `geschichte-${dd}.html` : "",
           x: pos.x,
-          y: pos.y,
-          size: pos.size
+          y: pos.y
         });
       }
       return list;
     }
 
     let settings = {
+      pageTitle: "",
+      pageSubtitle: "",
       theme: "wimmel-winter",
       backgroundImage: "Adventskalender-Wimmelbild.jpeg",
       code: "earm",
@@ -358,6 +368,8 @@
         const res = await fetch("./kalender-daten.json", { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
+          if (typeof json.pageTitle === "string") settings.pageTitle = json.pageTitle;
+          if (typeof json.pageSubtitle === "string") settings.pageSubtitle = json.pageSubtitle;
           if (json.theme) settings.theme = json.theme;
           if (json.backgroundImage) settings.backgroundImage = json.backgroundImage;
           if (typeof json.code === "string") settings.code = json.code;
@@ -386,6 +398,8 @@
         }
       } catch {}
 
+      document.getElementById("setting-page-title").value = settings.pageTitle || "";
+      document.getElementById("setting-page-subtitle").value = settings.pageSubtitle || "";
       document.getElementById("setting-theme").value = settings.theme;
       document.getElementById("setting-bg-img").value = settings.backgroundImage || "Adventskalender-Wimmelbild.jpeg";
       editorImg.src = settings.backgroundImage || "Adventskalender-Wimmelbild.jpeg";
@@ -409,7 +423,6 @@
       if (!d) return;
       document.getElementById("door-mode").value = d.mode || "music";
       document.getElementById("door-date").value = d.date || "";
-      document.getElementById("door-size").value = d.size || 6;
       document.getElementById("door-title").value = d.title || "";
       document.getElementById("door-mp3").value = d.mp3Href || "";
       document.getElementById("door-text").value = d.text || "";
@@ -423,7 +436,6 @@
       if (!d) return;
       d.mode = document.getElementById("door-mode").value;
       d.date = document.getElementById("door-date").value;
-      d.size = Number(document.getElementById("door-size").value) || 6;
       d.title = document.getElementById("door-title").value;
       d.mp3Href = document.getElementById("door-mp3").value.trim();
       d.text = document.getElementById("door-text").value;
@@ -443,8 +455,6 @@
         ].filter(Boolean).join(" ");
         pin.style.left = `${d.x}%`;
         pin.style.top = `${d.y}%`;
-        pin.style.width = `${d.size}%`;
-        pin.style.height = `${d.size * 1.15}%`;
         pin.textContent = d.day;
 
         pin.addEventListener("pointerdown", (e) => {
@@ -515,7 +525,7 @@
       renderPins();
     });
 
-    ["door-mode", "door-date", "door-size", "door-title", "door-mp3", "door-text", "door-extra-label", "door-extra-href"].forEach((id) => {
+    ["door-mode", "door-date", "door-title", "door-mp3", "door-text", "door-extra-label", "door-extra-href"].forEach((id) => {
       document.getElementById(id).addEventListener("input", () => {
         writeFormToDoor();
         renderPins();
@@ -533,6 +543,8 @@
 
     function collectPayload() {
       writeFormToDoor();
+      settings.pageTitle = document.getElementById("setting-page-title").value;
+      settings.pageSubtitle = document.getElementById("setting-page-subtitle").value;
       settings.theme = document.getElementById("setting-theme").value;
       settings.backgroundImage = document.getElementById("setting-bg-img").value.trim() || "Adventskalender-Wimmelbild.jpeg";
       settings.code = document.getElementById("setting-door-code").value.trim();
@@ -540,6 +552,8 @@
       settings.adminCode = document.getElementById("setting-admin-code").value.trim() || "Advent@26";
       settings.showNumbers = document.getElementById("setting-show-numbers").checked;
       return {
+        pageTitle: settings.pageTitle,
+        pageSubtitle: settings.pageSubtitle,
         theme: settings.theme,
         backgroundImage: settings.backgroundImage,
         code: settings.code,
@@ -553,6 +567,8 @@
     document.getElementById("save-all").addEventListener("click", () => {
       const payload = collectPayload();
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
+        pageTitle: payload.pageTitle,
+        pageSubtitle: payload.pageSubtitle,
         theme: payload.theme,
         backgroundImage: payload.backgroundImage,
         code: payload.code,

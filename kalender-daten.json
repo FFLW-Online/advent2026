@@ -1,4 +1,6 @@
 {
+  "pageTitle": "",
+  "pageSubtitle": "",
   "theme": "wimmel-winter",
   "backgroundImage": "Adventskalender-Wimmelbild.jpeg",
   "code": "earm",
@@ -19,8 +21,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 11.5,
-      "y": 81.5,
-      "size": 6.5
+      "y": 81.5
     },
     {
       "day": 2,
@@ -35,8 +36,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 28.0,
-      "y": 86.5,
-      "size": 6.0
+      "y": 86.5
     },
     {
       "day": 3,
@@ -51,8 +51,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-03.html",
       "x": 38.5,
-      "y": 61.5,
-      "size": 6.0
+      "y": 61.5
     },
     {
       "day": 4,
@@ -67,8 +66,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 43.0,
-      "y": 83.0,
-      "size": 6.5
+      "y": 83.0
     },
     {
       "day": 5,
@@ -83,8 +81,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 47.5,
-      "y": 69.5,
-      "size": 5.5
+      "y": 69.5
     },
     {
       "day": 6,
@@ -99,8 +96,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-06.html",
       "x": 35.5,
-      "y": 34.5,
-      "size": 5.5
+      "y": 34.5
     },
     {
       "day": 7,
@@ -115,8 +111,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 54.0,
-      "y": 53.5,
-      "size": 5.5
+      "y": 53.5
     },
     {
       "day": 8,
@@ -131,8 +126,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 39.5,
-      "y": 40.5,
-      "size": 6.5
+      "y": 40.5
     },
     {
       "day": 9,
@@ -147,8 +141,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-09.html",
       "x": 61.5,
-      "y": 48.0,
-      "size": 5.5
+      "y": 48.0
     },
     {
       "day": 10,
@@ -163,8 +156,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 65.5,
-      "y": 65.0,
-      "size": 5.5
+      "y": 65.0
     },
     {
       "day": 11,
@@ -179,8 +171,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 73.5,
-      "y": 54.5,
-      "size": 6.0
+      "y": 54.5
     },
     {
       "day": 12,
@@ -195,8 +186,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-12.html",
       "x": 52.0,
-      "y": 65.5,
-      "size": 5.5
+      "y": 65.5
     },
     {
       "day": 13,
@@ -211,8 +201,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 23.0,
-      "y": 54.0,
-      "size": 5.5
+      "y": 54.0
     },
     {
       "day": 14,
@@ -227,8 +216,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 16.5,
-      "y": 48.5,
-      "size": 6.0
+      "y": 48.5
     },
     {
       "day": 15,
@@ -243,8 +231,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-15.html",
       "x": 58.0,
-      "y": 74.0,
-      "size": 5.5
+      "y": 74.0
     },
     {
       "day": 16,
@@ -259,8 +246,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 51.5,
-      "y": 88.0,
-      "size": 6.5
+      "y": 88.0
     },
     {
       "day": 17,
@@ -275,8 +261,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 68.0,
-      "y": 79.5,
-      "size": 6.5
+      "y": 79.5
     },
     {
       "day": 18,
@@ -291,8 +276,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-18.html",
       "x": 84.0,
-      "y": 49.5,
-      "size": 6.0
+      "y": 49.5
     },
     {
       "day": 19,
@@ -307,8 +291,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 85.0,
-      "y": 62.5,
-      "size": 6.5
+      "y": 62.5
     },
     {
       "day": 20,
@@ -323,8 +306,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 89.5,
-      "y": 79.5,
-      "size": 6.5
+      "y": 79.5
     },
     {
       "day": 21,
@@ -339,8 +321,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-21.html",
       "x": 75.5,
-      "y": 31.0,
-      "size": 5.5
+      "y": 31.0
     },
     {
       "day": 22,
@@ -355,8 +336,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 14.5,
-      "y": 34.5,
-      "size": 6.0
+      "y": 34.5
     },
     {
       "day": 23,
@@ -371,8 +351,7 @@
       "extraLabel": "",
       "extraHref": "",
       "x": 56.5,
-      "y": 33.5,
-      "size": 5.5
+      "y": 33.5
     },
     {
       "day": 24,
@@ -387,8 +366,7 @@
       "extraLabel": "Zur Geschichte",
       "extraHref": "geschichte-24.html",
       "x": 51.5,
-      "y": 27.5,
-      "size": 7.0
+      "y": 27.5
     }
   ]
 }
