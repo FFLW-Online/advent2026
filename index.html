@@ -577,6 +577,7 @@
           if (json.adminCode) state.adminCode = json.adminCode;
           if (typeof json.showNumbers === "boolean") state.showNumbers = json.showNumbers;
           if (typeof json.adminUnlockAll === "boolean") state.adminUnlockAll = json.adminUnlockAll;
+          if (typeof json.testModeAllDoors === "boolean") state.adminUnlockAll = json.testModeAllDoors;
           if (Array.isArray(json.doors)) {
             state.doors = state.doors.map((def) => {
               const found = json.doors.find((x) => x.day === def.day);
@@ -599,6 +600,7 @@
           if (parsed.adminCode) state.adminCode = parsed.adminCode;
           if (typeof parsed.showNumbers === "boolean") state.showNumbers = parsed.showNumbers;
           if (typeof parsed.adminUnlockAll === "boolean") state.adminUnlockAll = parsed.adminUnlockAll;
+          if (typeof parsed.testModeAllDoors === "boolean") state.adminUnlockAll = parsed.testModeAllDoors;
         }
         const rawDoors = localStorage.getItem(STORAGE_KEY_DOORS);
         if (rawDoors) {
@@ -679,11 +681,16 @@
       bottomCodeInput.focus();
     }
 
+    const DOOR_CODE_SESSION_KEY = "wimmel_adventskalender_door_code_ok_v1";
+
     function checkBottomCodeValue() {
       if (!state || !state.codeEnabled || !state.code) return;
       const entered = bottomCodeInput.value.trim();
       if (entered === state.code) {
         codeUnlockedInSession = true;
+        try {
+          sessionStorage.setItem(DOOR_CODE_SESSION_KEY, state.code);
+        } catch {}
         applyCodeBarState();
       }
     }
@@ -816,14 +823,6 @@
       }, 450);
     }
 
-    document.getElementById("open-admin-gate").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("code-input").value = "";
-      document.getElementById("code-error").textContent = "";
-      document.getElementById("code-backdrop").classList.add("show");
-      document.getElementById("code-input").focus();
-    });
-
     function showDoorModal(door) {
       document.getElementById("door-title").textContent = door.title;
 
@@ -865,11 +864,37 @@
       document.getElementById("door-backdrop").classList.add("show");
     }
 
+    const ADMIN_AUTH_KEY = "wimmel_adventskalender_admin_auth_v1";
+
+    function openAdminTab() {
+      const adminWin = window.open("Admin04.html", "_blank", "noopener");
+      if (adminWin) {
+        adminWin.focus();
+      }
+    }
+
+    document.getElementById("open-admin-gate").addEventListener("click", (e) => {
+      e.stopPropagation();
+      try {
+        if (sessionStorage.getItem(ADMIN_AUTH_KEY) === "1") {
+          openAdminTab();
+          return;
+        }
+      } catch {}
+      document.getElementById("code-input").value = "";
+      document.getElementById("code-error").textContent = "";
+      document.getElementById("code-backdrop").classList.add("show");
+      document.getElementById("code-input").focus();
+    });
+
     document.getElementById("submit-code").addEventListener("click", () => {
       const entered = document.getElementById("code-input").value.trim();
       if (entered === (state.adminCode || "Advent@26")) {
+        try {
+          sessionStorage.setItem(ADMIN_AUTH_KEY, "1");
+        } catch {}
         document.getElementById("code-backdrop").classList.remove("show");
-        window.location.href = "Admin04.html";
+        openAdminTab();
       } else {
         document.getElementById("code-error").textContent = "Der Admin-Code stimmt nicht.";
       }
@@ -890,8 +915,13 @@
       document.getElementById("door-backdrop").classList.remove("show");
     });
 
-    (async () => {
+    async function refreshCalendarFromSavedState() {
       state = await loadKalenderState();
+      try {
+        if (state.codeEnabled && state.code && sessionStorage.getItem(DOOR_CODE_SESSION_KEY) === state.code) {
+          codeUnlockedInSession = true;
+        }
+      } catch {}
       if (state.backgroundImage) {
         wimmelImg.src = state.backgroundImage;
       }
@@ -899,6 +929,20 @@
       applyHeaderContent();
       applyCodeBarState();
       renderHotspots();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY_SETTINGS || e.key === STORAGE_KEY_DOORS) {
+        refreshCalendarFromSavedState();
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      refreshCalendarFromSavedState();
+    });
+
+    (async () => {
+      await refreshCalendarFromSavedState();
     })();
   </script>
 </body>
