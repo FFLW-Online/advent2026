@@ -237,15 +237,11 @@
       margin-top: 0.65rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 0.75rem;
       font-size: 0.78rem;
       color: var(--muted);
       transition: margin-top 0.25s ease;
-    }
-
-    .footer-code-bar.hidden {
-      display: none;
     }
 
     .code-inline-box {
@@ -299,18 +295,6 @@
 
     .code-hint-inline.visible {
       display: inline;
-    }
-
-    .stop-audio-mini {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 7px;
-      padding: 0.22rem 0.55rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
     }
 
     .modal-backdrop {
@@ -460,7 +444,6 @@
         <input type="text" id="bottom-code-input" placeholder="" autocomplete="off" />
         <span id="bottom-code-hint" class="code-hint-inline">Bitte unten einmalig den Code eingeben</span>
       </div>
-      <button type="button" id="stop-secret-audio" class="stop-audio-mini">Audio Stopp</button>
     </div>
   </div>
 
@@ -577,6 +560,7 @@
         codeEnabled: true,
         adminCode: "Advent@26",
         showNumbers: true,
+        adminUnlockAll: false,
         doors: buildDefaultDoors()
       };
 
@@ -592,6 +576,7 @@
           if (typeof json.codeEnabled === "boolean") state.codeEnabled = json.codeEnabled;
           if (json.adminCode) state.adminCode = json.adminCode;
           if (typeof json.showNumbers === "boolean") state.showNumbers = json.showNumbers;
+          if (typeof json.adminUnlockAll === "boolean") state.adminUnlockAll = json.adminUnlockAll;
           if (Array.isArray(json.doors)) {
             state.doors = state.doors.map((def) => {
               const found = json.doors.find((x) => x.day === def.day);
@@ -613,6 +598,7 @@
           if (typeof parsed.codeEnabled === "boolean") state.codeEnabled = parsed.codeEnabled;
           if (parsed.adminCode) state.adminCode = parsed.adminCode;
           if (typeof parsed.showNumbers === "boolean") state.showNumbers = parsed.showNumbers;
+          if (typeof parsed.adminUnlockAll === "boolean") state.adminUnlockAll = parsed.adminUnlockAll;
         }
         const rawDoors = localStorage.getItem(STORAGE_KEY_DOORS);
         if (rawDoors) {
@@ -628,6 +614,7 @@
     }
 
     function isUnlocked(dateStr) {
+      if (state && state.adminUnlockAll) return true;
       const [y, m, d] = dateStr.split("-").map(Number);
       const unlockAt = new Date(y, m - 1, d, 0, 0, 0, 0);
       return new Date() >= unlockAt;
@@ -638,11 +625,11 @@
     let codeUnlockedInSession = false;
 
     const secretAudio = document.getElementById("secret-audio-player");
-    const stopAudioBtn = document.getElementById("stop-secret-audio");
     const bottomCodeInput = document.getElementById("bottom-code-input");
     const bottomCodeHint = document.getElementById("bottom-code-hint");
     const codeInlineBox = document.getElementById("code-inline-box");
     const wimmelImg = document.getElementById("wimmel-img");
+    const stageBox = document.getElementById("stage-box");
 
     function applyHeaderContent() {
       const titleText = (state.pageTitle || "").trim();
@@ -712,19 +699,38 @@
     function playSecretAudio(mp3Url) {
       if (!mp3Url) return;
       secretAudio.src = mp3Url;
-      secretAudio.play().then(() => {
-        stopAudioBtn.style.display = "inline-flex";
-      }).catch(() => {});
+      secretAudio.play().catch(() => {});
     }
 
-    stopAudioBtn.addEventListener("click", () => {
-      secretAudio.pause();
-      secretAudio.currentTime = 0;
-      stopAudioBtn.style.display = "none";
+    function toggleAudioPauseResume() {
+      if (!secretAudio.src) return;
+      if (!secretAudio.paused) {
+        secretAudio.pause();
+      } else if (secretAudio.ended) {
+        secretAudio.currentTime = 0;
+        secretAudio.play().catch(() => {});
+      } else {
+        secretAudio.play().catch(() => {});
+      }
+    }
+
+    stageBox.addEventListener("click", (e) => {
+      if (e.target.closest(".hotspot") || e.target.closest("#open-admin-gate")) return;
+      toggleAudioPauseResume();
     });
 
-    secretAudio.addEventListener("ended", () => {
-      stopAudioBtn.style.display = "none";
+    document.body.addEventListener("click", (e) => {
+      if (
+        e.target.closest("#stage-box") ||
+        e.target.closest(".modal") ||
+        e.target.closest("#code-inline-box") ||
+        e.target.closest("input") ||
+        e.target.closest("button") ||
+        e.target.closest("a")
+      ) {
+        return;
+      }
+      toggleAudioPauseResume();
     });
 
     wimmelImg.addEventListener("error", () => {

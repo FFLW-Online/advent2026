@@ -170,6 +170,8 @@
         <a href="index.html" class="btn">Zur Kalender-Ansicht</a>
         <button type="button" id="save-all" class="btn primary">Speichern</button>
         <button type="button" id="download-json" class="btn">kalender-daten.json laden</button>
+        <button type="button" id="import-json-btn" class="btn">JSON importieren</button>
+        <input type="file" id="import-json-file" accept=".json,application/json" style="display: none;" />
         <span id="save-note" class="status-note"></span>
       </div>
     </div>
@@ -213,6 +215,7 @@
       <div class="checkbox-row">
         <label><input type="checkbox" id="setting-code-enabled" /> Türchen-Code unten links aktiv</label>
         <label><input type="checkbox" id="setting-show-numbers" /> Zahlen in den Kreisen anzeigen</label>
+        <label><input type="checkbox" id="setting-admin-unlock-all" /> Scharfschalten: Alle 24 Türchen sofort öffnen (An/Aus)</label>
       </div>
     </div>
 
@@ -345,7 +348,8 @@
       code: "earm",
       codeEnabled: true,
       adminCode: "Advent@26",
-      showNumbers: true
+      showNumbers: true,
+      adminUnlockAll: false
     };
     let doors = buildDefaultDoors();
     let selectedDay = 1;
@@ -363,50 +367,18 @@
       }
     }
 
-    async function init() {
-      try {
-        const res = await fetch("./kalender-daten.json", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          if (typeof json.pageTitle === "string") settings.pageTitle = json.pageTitle;
-          if (typeof json.pageSubtitle === "string") settings.pageSubtitle = json.pageSubtitle;
-          if (json.theme) settings.theme = json.theme;
-          if (json.backgroundImage) settings.backgroundImage = json.backgroundImage;
-          if (typeof json.code === "string") settings.code = json.code;
-          if (typeof json.codeEnabled === "boolean") settings.codeEnabled = json.codeEnabled;
-          if (json.adminCode) settings.adminCode = json.adminCode;
-          if (typeof json.showNumbers === "boolean") settings.showNumbers = json.showNumbers;
-          if (Array.isArray(json.doors)) {
-            doors = doors.map((def) => {
-              const found = json.doors.find((x) => x.day === def.day);
-              return found ? { ...def, ...found } : def;
-            });
-          }
-        }
-      } catch {}
-
-      try {
-        const rs = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        if (rs) settings = { ...settings, ...JSON.parse(rs) };
-        const rd = localStorage.getItem(STORAGE_KEY_DOORS);
-        if (rd) {
-          const parsed = JSON.parse(rd);
-          doors = doors.map((def) => {
-            const found = parsed.find((x) => x.day === def.day);
-            return found ? { ...def, ...found } : def;
-          });
-        }
-      } catch {}
-
+    function applyStateToUI() {
       document.getElementById("setting-page-title").value = settings.pageTitle || "";
       document.getElementById("setting-page-subtitle").value = settings.pageSubtitle || "";
-      document.getElementById("setting-theme").value = settings.theme;
-      document.getElementById("setting-bg-img").value = settings.backgroundImage || "Adventskalender-Wimmelbild.jpeg";
-      editorImg.src = settings.backgroundImage || "Adventskalender-Wimmelbild.jpeg";
-      document.getElementById("setting-door-code").value = settings.code;
-      document.getElementById("setting-admin-code").value = settings.adminCode;
-      document.getElementById("setting-code-enabled").checked = settings.codeEnabled;
-      document.getElementById("setting-show-numbers").checked = settings.showNumbers;
+      document.getElementById("setting-theme").value = settings.theme || "wimmel-winter";
+      const bg = settings.backgroundImage || "Adventskalender-Wimmelbild.jpeg";
+      document.getElementById("setting-bg-img").value = bg;
+      editorImg.src = bg;
+      document.getElementById("setting-door-code").value = settings.code ?? "earm";
+      document.getElementById("setting-admin-code").value = settings.adminCode || "Advent@26";
+      document.getElementById("setting-code-enabled").checked = Boolean(settings.codeEnabled);
+      document.getElementById("setting-show-numbers").checked = Boolean(settings.showNumbers);
+      document.getElementById("setting-admin-unlock-all").checked = Boolean(settings.adminUnlockAll);
 
       const selectEl = document.getElementById("door-select");
       selectEl.innerHTML = doors.map((d) => `<option value="${d.day}">Türchen ${d.day}</option>`).join("");
@@ -415,6 +387,44 @@
       loadDoorForm(selectedDay);
       renderPins();
       updateCoordReadout();
+    }
+
+    function mergeIncomingData(json) {
+      if (!json || typeof json !== "object") return;
+      if (typeof json.pageTitle === "string") settings.pageTitle = json.pageTitle;
+      if (typeof json.pageSubtitle === "string") settings.pageSubtitle = json.pageSubtitle;
+      if (json.theme) settings.theme = json.theme;
+      if (json.backgroundImage) settings.backgroundImage = json.backgroundImage;
+      if (typeof json.code === "string") settings.code = json.code;
+      if (typeof json.codeEnabled === "boolean") settings.codeEnabled = json.codeEnabled;
+      if (json.adminCode) settings.adminCode = json.adminCode;
+      if (typeof json.showNumbers === "boolean") settings.showNumbers = json.showNumbers;
+      if (typeof json.adminUnlockAll === "boolean") settings.adminUnlockAll = json.adminUnlockAll;
+      if (Array.isArray(json.doors)) {
+        doors = doors.map((def) => {
+          const found = json.doors.find((x) => Number(x.day) === Number(def.day));
+          return found ? { ...def, ...found } : def;
+        });
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("./kalender-daten.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          mergeIncomingData(json);
+        }
+      } catch {}
+
+      try {
+        const rs = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (rs) mergeIncomingData(JSON.parse(rs));
+        const rd = localStorage.getItem(STORAGE_KEY_DOORS);
+        if (rd) mergeIncomingData({ doors: JSON.parse(rd) });
+      } catch {}
+
+      applyStateToUI();
     }
 
     function loadDoorForm(day) {
@@ -541,6 +551,10 @@
       settings.codeEnabled = e.target.checked;
     });
 
+    document.getElementById("setting-admin-unlock-all").addEventListener("change", (e) => {
+      settings.adminUnlockAll = e.target.checked;
+    });
+
     function collectPayload() {
       writeFormToDoor();
       settings.pageTitle = document.getElementById("setting-page-title").value;
@@ -551,6 +565,7 @@
       settings.codeEnabled = document.getElementById("setting-code-enabled").checked;
       settings.adminCode = document.getElementById("setting-admin-code").value.trim() || "Advent@26";
       settings.showNumbers = document.getElementById("setting-show-numbers").checked;
+      settings.adminUnlockAll = document.getElementById("setting-admin-unlock-all").checked;
       return {
         pageTitle: settings.pageTitle,
         pageSubtitle: settings.pageSubtitle,
@@ -560,12 +575,12 @@
         codeEnabled: settings.codeEnabled,
         adminCode: settings.adminCode,
         showNumbers: settings.showNumbers,
+        adminUnlockAll: settings.adminUnlockAll,
         doors
       };
     }
 
-    document.getElementById("save-all").addEventListener("click", () => {
-      const payload = collectPayload();
+    function persistPayload(payload, message) {
       localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
         pageTitle: payload.pageTitle,
         pageSubtitle: payload.pageSubtitle,
@@ -574,11 +589,17 @@
         code: payload.code,
         codeEnabled: payload.codeEnabled,
         adminCode: payload.adminCode,
-        showNumbers: payload.showNumbers
+        showNumbers: payload.showNumbers,
+        adminUnlockAll: payload.adminUnlockAll
       }));
       localStorage.setItem(STORAGE_KEY_DOORS, JSON.stringify(payload.doors));
-      document.getElementById("save-note").textContent = "Gespeichert!";
-      setTimeout(() => { document.getElementById("save-note").textContent = ""; }, 2500);
+      document.getElementById("save-note").textContent = message;
+      setTimeout(() => { document.getElementById("save-note").textContent = ""; }, 3000);
+    }
+
+    document.getElementById("save-all").addEventListener("click", () => {
+      const payload = collectPayload();
+      persistPayload(payload, "Gespeichert!");
     });
 
     document.getElementById("download-json").addEventListener("click", () => {
@@ -590,6 +611,28 @@
       a.download = "kalender-daten.json";
       a.click();
       URL.revokeObjectURL(url);
+    });
+
+    const importFileInput = document.getElementById("import-json-file");
+    document.getElementById("import-json-btn").addEventListener("click", () => {
+      importFileInput.value = "";
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        mergeIncomingData(parsed);
+        applyStateToUI();
+        const payload = collectPayload();
+        persistPayload(payload, "JSON importiert & gespeichert!");
+      } catch {
+        document.getElementById("save-note").textContent = "Ungültige JSON-Datei!";
+        setTimeout(() => { document.getElementById("save-note").textContent = ""; }, 3000);
+      }
     });
 
     init();
