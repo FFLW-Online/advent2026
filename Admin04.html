@@ -552,7 +552,14 @@
     });
 
     document.getElementById("setting-admin-unlock-all").addEventListener("change", (e) => {
-      settings.adminUnlockAll = e.target.checked;
+      settings.adminUnlockAll = Boolean(e.target.checked);
+      const payload = collectPayload();
+      persistPayload(
+        payload,
+        settings.adminUnlockAll
+          ? "Testmodus AN (alle 24 Türchen testbar) – gespeichert!"
+          : "Testmodus AUS (nur fällige Datumstürchen offen) – gespeichert!"
+      );
     });
 
     function collectPayload() {

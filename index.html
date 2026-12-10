@@ -616,8 +616,11 @@
     }
 
     function isUnlocked(dateStr) {
-      if (state && state.adminUnlockAll) return true;
-      const [y, m, d] = dateStr.split("-").map(Number);
+      if (state && state.adminUnlockAll === true) return true;
+      if (!dateStr || typeof dateStr !== "string") return false;
+      const parts = dateStr.trim().split("-").map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return false;
+      const [y, m, d] = parts;
       const unlockAt = new Date(y, m - 1, d, 0, 0, 0, 0);
       return new Date() >= unlockAt;
     }
@@ -916,7 +919,8 @@
     });
 
     async function refreshCalendarFromSavedState() {
-      state = await loadKalenderState();
+      const nextState = await loadKalenderState();
+      state = nextState;
       try {
         if (state.codeEnabled && state.code && sessionStorage.getItem(DOOR_CODE_SESSION_KEY) === state.code) {
           codeUnlockedInSession = true;
