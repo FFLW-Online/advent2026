@@ -199,6 +199,14 @@
       z-index: 15;
     }
 
+    @media (max-width: 640px) {
+      .hotspot {
+        width: clamp(20px, 5.2vw, 26px);
+        height: clamp(20px, 5.2vw, 26px);
+        font-size: clamp(0.54rem, 2.3vw, 0.72rem);
+      }
+    }
+
     @keyframes knobGlow {
       0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
       40%  { transform: translate(-50%, -58%) scale(1.25) rotate(-7deg); }
